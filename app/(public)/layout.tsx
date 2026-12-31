@@ -3,7 +3,7 @@ import { PublicFooter } from "@/components/public/public-footer";
 import { PublicNavbar } from "@/components/public/public-navbar";
 
 // Las tipografías del sistema anterior, solo para las páginas públicas.
-const poppins = Poppins({ variable: "--font-sans-public", subsets: ["latin"], weight: ["400", "500", "600"] });
+const poppins = Poppins({ variable: "--font-sans-public", subsets: ["latin"], weight: ["300", "400", "500", "600"] });
 const ptSerif = PT_Serif({ variable: "--font-serif-public", subsets: ["latin"], weight: ["400", "700"] });
 
 export default function PublicLayout({ children }: LayoutProps<"/">) {

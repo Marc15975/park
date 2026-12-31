@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
-import { FerrisWheel } from "lucide-react";
+import { ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
@@ -17,7 +17,7 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener("scroll", onChange);
 }
 
-/** Transparente sobre la foto de la portada; oscuro al bajar y en las demás páginas. */
+/** Menú centrado, como el anterior: franja clara sobre la foto y oscuro al bajar. */
 export function PublicNavbar() {
   const pathname = usePathname();
   const scrolled = useSyncExternalStore(
@@ -28,20 +28,14 @@ export function PublicNavbar() {
   const solid = scrolled || pathname !== "/";
 
   return (
-    <header
-      className={cn("fixed inset-x-0 top-0 z-20 text-white transition-all", solid && "bg-[#323232] shadow-lg")}
-    >
-      <div
+    <>
+      <header
         className={cn(
-          "mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-5 transition-all sm:px-8",
-          solid ? "py-4" : "py-4 sm:py-8",
+          "fixed inset-x-0 top-0 z-20 text-white transition-all",
+          solid ? "bg-[#323232] py-5 shadow-lg" : "bg-white/10 py-9",
         )}
       >
-        <Link href="/" className="flex items-center gap-2 font-(family-name:--font-serif-public) text-2xl font-bold">
-          <FerrisWheel className="size-8 text-[#41a451]" />
-          Monte Mayor
-        </Link>
-        <nav className="flex gap-6 text-[15px] font-medium tracking-wide uppercase">
+        <nav className="flex flex-wrap justify-center gap-x-10 gap-y-2 px-4 text-[15px] leading-[18px] font-medium tracking-wide uppercase">
           {LINKS.map(({ href, label }) => (
             <Link
               key={href}
@@ -53,7 +47,17 @@ export function PublicNavbar() {
             </Link>
           ))}
         </nav>
-      </div>
-    </header>
+      </header>
+      {scrolled && (
+        <button
+          type="button"
+          aria-label="Volver arriba"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="fixed right-10 bottom-10 z-20 flex size-[60px] items-center justify-center rounded-[5px] bg-[#41a451] text-white transition-colors hover:bg-[#323232]"
+        >
+          <ChevronUp className="size-6" />
+        </button>
+      )}
+    </>
   );
 }

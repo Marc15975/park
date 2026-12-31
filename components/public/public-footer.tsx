@@ -15,8 +15,8 @@ async function currentYear() {
 export async function PublicFooter() {
   const year = await currentYear();
   return (
-    <footer className="bg-[#323232] px-4 py-16 text-center text-white lg:py-24">
-      <ul className="flex justify-center gap-5">
+    <footer className="bg-[#323232] px-4 py-16 text-center text-white lg:pt-[120px] lg:pb-[110px]">
+      <ul className="flex justify-center gap-10">
         {SOCIAL.map(({ label, href, path }) => (
           <li key={label}>
             <a
@@ -31,7 +31,7 @@ export async function PublicFooter() {
           </li>
         ))}
       </ul>
-      <p className="mt-11 text-sm text-white/50">© {year} Monte Mayor. Todos los derechos reservados.</p>
+      <p className="mt-11 text-sm font-light text-white/50 lg:mt-[100px]">© {year} Monte Mayor. Todos los derechos reservados.</p>
     </footer>
   );
 }
