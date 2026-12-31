@@ -129,3 +129,10 @@
     @apply font-sans;
   }
 }
+/* Movimiento lento de la foto de la portada. */
+@keyframes hero-drift {
+  50% {
+    rotate: 1deg;
+    scale: 1.07;
+  }
+}
