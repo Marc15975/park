@@ -106,6 +106,7 @@ export const en = {
   "Tu cuenta": "Your account",
   "Iniciar sesión": "Sign in",
   "Crear cuenta": "Create account",
+  "Abrir menú": "Open menu",
   "Entradas y servicios del parque de atracciones, en línea y en caja.": "Amusement park tickets and services, online and at the box office.",
   "Proyecto de portafolio. Las ventas son de prueba.": "Portfolio project. All sales are test sales.",
   "Todos los derechos reservados.": "All rights reserved.",

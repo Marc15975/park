@@ -1,6 +1,7 @@
 "use client";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { MobileMenu } from "@/components/public/mobile-menu";
 import { useCleanPathname, useT } from "@/lib/i18n/client";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
@@ -37,21 +38,19 @@ export function PublicNavbar() {
           solid ? "bg-[#1f1938] py-4 shadow-lg" : "bg-white/10 py-6",
         )}
       >
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4">
           <Link href="/" className="flex items-center gap-2 font-heading text-2xl font-bold">
             <FerrisWheel className="size-8 text-[#c79be8]" />
             Monte Mayor
           </Link>
-        <nav className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[15px] leading-[18px] font-medium">
+        <MobileMenu links={LINKS} />
+        <nav className="flex items-center gap-x-8 text-[15px] leading-[18px] font-medium max-md:hidden">
           {LINKS.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
               aria-current={pathname === href ? "page" : undefined}
-              className={cn(
-                "transition-colors hover:text-[#c79be8] aria-[current=page]:text-[#c79be8]",
-                href === "/" && "max-sm:hidden",
-              )}
+              className="transition-colors hover:text-[#c79be8] aria-[current=page]:text-[#c79be8]"
             >
               {t(label)}
             </Link>
