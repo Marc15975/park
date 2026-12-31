@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { Field } from "@/components/field";
+import { FormField } from "@/components/form-field";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { FieldError, FieldGroup } from "@/components/ui/field";
 import type { FormState } from "@/lib/validation/form-state";
 import { saveCategory } from "./actions";
 
@@ -12,13 +14,12 @@ export function CategoryForm({ category }: Props) {
   const save = saveCategory.bind(null, category?.id ?? null);
   const [state, action, pending] = useActionState(save, {} as FormState);
   return (
-    <form action={action} className="mt-4 flex max-w-md flex-col gap-4">
+    <form action={action} className="mt-4 max-w-md">
+      <FieldGroup>
       {state.message && (
-        <p role="alert" className="text-sm text-red-600">
-          {state.message}
-        </p>
+        <FieldError>{state.message}</FieldError>
       )}
-      <Field
+      <FormField
         label="Nombre"
         name="name"
         required
@@ -26,7 +27,7 @@ export function CategoryForm({ category }: Props) {
         defaultValue={state.values?.name ?? category?.name}
         errors={state.errors?.name}
       />
-      <Field
+      <FormField
         label="Descripción (opcional)"
         name="description"
         maxLength={200}
@@ -34,16 +35,14 @@ export function CategoryForm({ category }: Props) {
         errors={state.errors?.description}
       />
       <div className="flex items-center gap-4">
-        <button
-          disabled={pending}
-          className="rounded-md bg-foreground px-4 py-2 text-background disabled:opacity-50"
-        >
+        <Button type="submit" disabled={pending}>
           {pending ? "Guardando…" : "Guardar"}
-        </button>
-        <Link href="/dashboard/admin/categories" className="text-sm underline">
+        </Button>
+        <Link href="/dashboard/admin/categories" className={buttonVariants({ variant: "ghost" })}>
           Cancelar
         </Link>
       </div>
+      </FieldGroup>
     </form>
   );
 }

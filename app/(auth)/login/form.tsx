@@ -1,20 +1,21 @@
 "use client";
 
 import { useActionState } from "react";
-import { Field } from "@/components/field";
+import { FormField } from "@/components/form-field";
+import { Button } from "@/components/ui/button";
+import { FieldError, FieldGroup } from "@/components/ui/field";
 import type { FormState } from "@/lib/validation/form-state";
 import { login } from "../actions";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(login, {} as FormState);
   return (
-    <form action={action} className="flex flex-col gap-4">
+    <form action={action}>
+      <FieldGroup>
       {state.message && (
-        <p role="alert" className="text-sm text-red-600">
-          {state.message}
-        </p>
+        <FieldError>{state.message}</FieldError>
       )}
-      <Field
+      <FormField
         label="Correo"
         name="email"
         type="email"
@@ -23,7 +24,7 @@ export function LoginForm() {
         defaultValue={state.values?.email}
         errors={state.errors?.email}
       />
-      <Field
+      <FormField
         label="Contraseña"
         name="password"
         type="password"
@@ -31,12 +32,10 @@ export function LoginForm() {
         required
         errors={state.errors?.password}
       />
-      <button
-        disabled={pending}
-        className="rounded-md bg-foreground px-4 py-2 text-background disabled:opacity-50"
-      >
+      <Button type="submit" size="lg" disabled={pending}>
         {pending ? "Ingresando…" : "Ingresar"}
-      </button>
+      </Button>
+      </FieldGroup>
     </form>
   );
 }

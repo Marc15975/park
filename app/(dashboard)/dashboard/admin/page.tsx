@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 import { requireAccess } from "@/lib/auth/dal";
 
 export default async function AdminPage() {
@@ -8,7 +9,7 @@ export default async function AdminPage() {
       <h1 className="text-2xl font-semibold">Administración</h1>
       <ul className="mt-4 flex flex-col gap-2">
         <li>
-          <Link href="/dashboard/admin/categories" className="underline">
+          <Link href="/dashboard/admin/categories" className={buttonVariants({ variant: "outline" })}>
             Categorías
           </Link>
         </li>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/dal";
 import { ROLE_LABELS, SECTIONS, sectionsFor } from "@/lib/auth/roles";
 import { logout } from "./actions";
@@ -7,7 +8,7 @@ import { logout } from "./actions";
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex flex-1 flex-col">
-      <header className="flex flex-wrap items-center gap-4 border-b border-foreground/15 px-6 py-3">
+      <header className="flex flex-wrap items-center gap-4 border-b px-6 py-3">
         <Link href="/dashboard" className="font-semibold">
           Monte Mayor
         </Link>
@@ -27,9 +28,9 @@ async function Menu() {
   const user = await requireUser();
   return (
     <>
-      <nav className="flex gap-4 text-sm">
+      <nav className="flex gap-1">
         {sectionsFor(user.role).map((path) => (
-          <Link key={path} href={path} className="underline-offset-4 hover:underline">
+          <Link key={path} href={path} className={buttonVariants({ variant: "ghost", size: "sm" })}>
             {SECTIONS[path].title}
           </Link>
         ))}
@@ -38,7 +39,9 @@ async function Menu() {
         <span>
           {user.firstName} · {ROLE_LABELS[user.role]}
         </span>
-        <button className="rounded-md border border-foreground/25 px-3 py-1">Salir</button>
+        <Button type="submit" variant="outline" size="sm">
+          Salir
+        </Button>
       </form>
     </>
   );
