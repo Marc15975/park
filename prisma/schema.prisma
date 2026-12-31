@@ -29,7 +29,8 @@ model User {
 
   compras Sale[]  @relation("cliente")
   ventas  Sale[]  @relation("cajero")
-  turnos  Shift[]
+  turnos   Shift[]
+  sesiones Session[]
 
   @@index([ci])
 }
@@ -111,4 +112,24 @@ model Shift {
 
   @@index([usuarioId])
   @@index([servicioId])
+}
+
+model Session {
+  // SHA-256 del token; el token solo existe en la cookie del navegador.
+  id        String   @id
+  usuarioId Int
+  expiraEn  DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  usuario User @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+}
+
+model LoginAttempt {
+  id        Int      @id @default(autoincrement())
+  clave     String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([clave, createdAt])
 }

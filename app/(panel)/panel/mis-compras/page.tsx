@@ -1,0 +1,11 @@
+import { exigirAcceso } from "@/lib/auth/dal";
+
+export default async function MisComprasPage() {
+  await exigirAcceso("/panel/mis-compras");
+  return (
+    <>
+      <h1 className="text-2xl font-semibold">Mis compras</h1>
+      <p className="mt-2">Aquí aparecerán tus compras y comprobantes.</p>
+    </>
+  );
+}
