@@ -1,7 +1,6 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { z } from "zod";
 import { Prisma } from "@/generated/prisma/client";
 import { requireAccess } from "@/lib/auth/dal";
@@ -49,7 +48,7 @@ export async function saveCategory(id: number | null, _state: FormState, form: F
   }
 
   revalidatePath(LIST);
-  redirect(LIST);
+  return { ok: true };
 }
 
 export async function deleteCategory(id: number): Promise<FormState> {

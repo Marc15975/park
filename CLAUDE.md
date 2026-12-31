@@ -42,6 +42,7 @@ Responde en español. Los textos de la interfaz también van en español.
 | `app/(dashboard)/dashboard/` | Panel con sesión: `admin/`, `cashier/`, `my-purchases/` |
 | `components/` | Componentes de interfaz compartidos |
 | `lib/auth/` | Contraseñas, sesiones, permisos e intentos de acceso |
+| `lib/stores/` | Estado de interfaz con Zustand |
 | `lib/data/` | Consultas a la base; cada una comprueba el permiso |
 | `lib/validation/` | Esquemas de validación |
 | `prisma/` | Esquema, migraciones y datos de prueba |
@@ -53,6 +54,14 @@ Responde en español. Los textos de la interfaz también van en español.
 - Los componentes de interfaz son de shadcn/ui, sobre Tailwind 4. Antes de crear uno propio, comprueba si shadcn ya lo tiene.
 - Se añaden con `pnpm dlx shadcn@latest add <componente>` y viven en `components/ui/`.
 - Los componentes propios se arman a partir de ellos y van en `components/`.
+
+## Modales
+
+- Crear y editar se hace en un modal sobre la lista, no en páginas `new/` o `edit/`.
+- Hay un solo modal global (`components/modals/global-modal.tsx`), controlado con Zustand (`lib/stores/modal-store.ts`). Cada modal nuevo añade su tipo en el store y su caso en el componente.
+- Las confirmaciones de borrado usan `AlertDialog` de shadcn.
+- En Zustand va solo estado de interfaz. Los datos del servidor y la sesión no se guardan ahí.
+- La Server Action de un modal devuelve `{ ok: true }` y llama a `revalidatePath`; no redirige.
 
 ## Base de datos
 

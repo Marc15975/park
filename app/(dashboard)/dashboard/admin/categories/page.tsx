@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -10,6 +8,7 @@ import {
 } from "@/components/ui/table";
 import { listCategories } from "@/lib/data/categories";
 import { DeleteButton } from "./delete-button";
+import { CategoryModalButton } from "./modal-button";
 
 export default async function CategoriesPage() {
   const categories = await listCategories();
@@ -17,9 +16,7 @@ export default async function CategoriesPage() {
     <>
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold">Categorías</h1>
-        <Link href="/dashboard/admin/categories/new" className={buttonVariants()}>
-          Nueva categoría
-        </Link>
+        <CategoryModalButton>Nueva categoría</CategoryModalButton>
       </div>
 
       {categories.length === 0 ? (
@@ -42,12 +39,13 @@ export default async function CategoriesPage() {
                 <TableCell>{category._count.services}</TableCell>
                 <TableCell>
                   <div className="flex items-start gap-2">
-                    <Link
-                      href={`/dashboard/admin/categories/${category.id}/edit`}
-                      className={buttonVariants({ variant: "outline", size: "sm" })}
+                    <CategoryModalButton
+                      variant="outline"
+                      size="sm"
+                      category={{ id: category.id, name: category.name, description: category.description }}
                     >
                       Editar
-                    </Link>
+                    </CategoryModalButton>
                     <DeleteButton id={category.id} name={category.name} />
                   </div>
                 </TableCell>

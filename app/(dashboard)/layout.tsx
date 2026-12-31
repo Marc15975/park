@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { GlobalModal } from "@/components/modals/global-modal";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/dal";
 import { ROLE_LABELS, SECTIONS, sectionsFor } from "@/lib/auth/roles";
@@ -19,6 +20,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-8">
         <Suspense fallback={<p>Cargando…</p>}>{children}</Suspense>
       </main>
+      <Suspense>
+        <GlobalModal />
+      </Suspense>
     </div>
   );
 }

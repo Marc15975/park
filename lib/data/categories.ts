@@ -9,8 +9,3 @@ export async function listCategories() {
     select: { id: true, name: true, description: true, _count: { select: { services: true } } },
   });
 }
-
-export async function findCategory(id: number) {
-  await requireAccess("/dashboard/admin");
-  return db.category.findUnique({ where: { id }, select: { id: true, name: true, description: true } });
-}
