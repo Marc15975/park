@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- el QR es una imagen generada en memoria. */
 import { buttonVariants } from "@/components/ui/button";
 import {
   Table,
@@ -9,9 +10,11 @@ import {
 } from "@/components/ui/table";
 import { findReceipt } from "@/lib/data/sales";
 import { formatDateTime, formatSaleNumber } from "@/lib/format";
+import { qrDataUrl } from "@/lib/qr";
 
 export default async function ReceiptPage({ params }: PageProps<"/dashboard/receipts/[number]">) {
   const sale = await findReceipt((await params).number);
+  const qr = await qrDataUrl(sale.verificationUrl);
   return (
     <>
       <h1 className="text-2xl font-semibold">Comprobante de venta N.º {formatSaleNumber(sale.number)}</h1>
@@ -48,9 +51,18 @@ export default async function ReceiptPage({ params }: PageProps<"/dashboard/rece
         </TableBody>
       </Table>
       <p className="mt-4 text-right text-lg font-semibold tabular-nums">Total: Bs {sale.total}</p>
+      <figure className="mt-6 flex w-fit flex-col items-center gap-2 rounded-md border bg-card p-4">
+        {/* Fondo blanco también en modo oscuro: así se puede escanear. */}
+        <img src={qr} alt="Código QR para verificar este comprobante" width={176} height={176} className="bg-white" />
+        <figcaption className="text-xs text-muted-foreground">
+          <a href={sale.verificationUrl} target="_blank" className="hover:underline">
+            Escanea para verificar
+          </a>
+        </figcaption>
+      </figure>
       <p className="mt-2 text-xs text-muted-foreground">Documento de prueba sin valor fiscal.</p>
       {/* Enlace normal: es un archivo, no una página de la aplicación. */}
-      <a href={`/dashboard/receipts/${sale.number}/pdf`} target="_blank" className={buttonVariants({ className: "mt-4" })}>
+      <a href={`/dashboard/receipts/${sale.number}/pdf`} target="_blank" className={buttonVariants({ className: "mt-4 self-start" })}>
         Abrir PDF
       </a>
     </>

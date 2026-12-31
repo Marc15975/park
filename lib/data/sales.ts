@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Prisma } from "@/generated/prisma/client";
 import { requireAccess, requireUser } from "@/lib/auth/dal";
 import { db } from "@/lib/db";
+import { verificationUrl } from "@/lib/qr";
 import { idSchema } from "@/lib/validation/category";
 
 const LIMIT = 100;
@@ -81,6 +82,7 @@ export async function findReceipt(rawNumber: string) {
       ? `${sale.cashier.firstName} ${sale.cashier.lastName ?? ""}`.trim()
       : "Compra en línea",
     total: sale.total.toFixed(2),
+    verificationUrl: verificationUrl(sale.verificationCode),
     items: sale.items.map((item) => ({
       id: item.id,
       serviceName: item.serviceName,

@@ -108,6 +108,10 @@ Responde en español. Los textos de la interfaz también van en español.
 - El documento se llama "comprobante de venta", no factura fiscal. No uses NIT, autorización ni código de control que parezcan reales.
 - Las fechas de negocio usan la zona `America/La_Paz`.
 
+- Cada comprobante lleva un QR que abre `/verify/[code]`, público. Esa página no muestra datos del cliente ni del cajero.
+- El código es un UUID aleatorio; nunca uses el número de venta en el enlace. La dirección sale de `APP_URL`.
+- El PDF es un ticket de 80 mm.
+
 ## Operadores
 
 - Un turno asigna a una persona del personal activo (cajero o admin) a un servicio activo, de una fecha a otra, ambas incluidas y sin horas.

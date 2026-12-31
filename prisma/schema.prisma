@@ -72,6 +72,8 @@ model Sale {
   number             Int         @id @default(autoincrement())
   date               DateTime    @default(now()) @db.Timestamptz(3)
   channel            SaleChannel @default(COUNTER)
+  /// Código del enlace del QR. Aleatorio, para que no se puedan recorrer las ventas.
+  verificationCode   String      @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   /// Vacío en las compras en línea.
   cashierId          Int?
   customerId         Int

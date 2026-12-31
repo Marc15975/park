@@ -49,6 +49,7 @@ describe("comprobante", () => {
       customerNationalId: null,
       cashierName: "Cajero",
       online: false,
+      verificationUrl: "http://localhost:3000/verify/00000000-0000-4000-8000-000000000000",
       total: "10.00",
       items: [{ id: 1, serviceName: "Entrada ".repeat(20), unitPrice: "10.00", quantity: 1, discount: "0.00", subtotal: "10.00" }],
     });

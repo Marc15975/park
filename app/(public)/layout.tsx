@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { PublicFooter } from "@/components/public/public-footer";
 import { PublicNavbar } from "@/components/public/public-navbar";
 
@@ -5,7 +6,10 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
     // Colores fijos: la portada se ve igual con el sistema en modo claro u oscuro.
     <div className="theme-light flex flex-1 flex-col bg-[#f6f4f9] text-[#151515] [color-scheme:light]">
-      <PublicNavbar />
+      {/* El menú lee la URL: en rutas con parámetros, como la verificación, necesita Suspense. */}
+      <Suspense>
+        <PublicNavbar />
+      </Suspense>
       <main className="flex-1">{children}</main>
       <PublicFooter />
     </div>

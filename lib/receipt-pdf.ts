@@ -1,13 +1,13 @@
 import { PDFDocument, rgb, StandardFonts, type PDFFont } from "pdf-lib";
 import type { Receipt } from "@/lib/data/sales";
 import { formatDateTime, formatSaleNumber } from "./format";
+import { qrDataUrl } from "./qr";
 
-const PAGE: [number, number] = [595, 842]; // A4
-const LEFT = 50;
-const RIGHT = 545;
+const WIDTH = 227; // Rollo de 80 mm
+const MARGIN = 14;
+const RIGHT = WIDTH - MARGIN;
+const QR_SIZE = 110;
 const PURPLE = rgb(0.43, 0.23, 0.55);
-// Posición derecha de cada columna numérica.
-const COLUMNS = { quantity: 320, unitPrice: 395, discount: 465, subtotal: RIGHT };
 
 export async function createReceiptPdf(sale: Receipt) {
   const pdf = await PDFDocument.create();
@@ -17,58 +17,65 @@ export async function createReceiptPdf(sale: Receipt) {
   // Las fuentes estándar no tienen todos los caracteres: los demás se cambian por "?".
   const clean = (text: string) =>
     Array.from(text, (char) => (supported.has(char.codePointAt(0)!) ? char : "?")).join("");
-
-  const page = pdf.addPage(PAGE);
-  let y = 790;
-  const write = (text: string, x: number, font: PDFFont = regular, size = 10) =>
-    page.drawText(clean(text), { x, y, font, size });
-  const writeRight = (text: string, right: number, font: PDFFont = regular) =>
-    write(text, right - font.widthOfTextAtSize(clean(text), 10), font);
-  const fit = (text: string, width: number) => {
+  const fit = (text: string, width: number, font: PDFFont = regular) => {
     let result = clean(text);
-    while (regular.widthOfTextAtSize(result, 10) > width) result = `${result.slice(0, -2)}…`;
+    while (font.widthOfTextAtSize(result, 9) > width) result = `${result.slice(0, -2)}…`;
     return result;
   };
-  const line = () => page.drawLine({ start: { x: LEFT, y }, end: { x: RIGHT, y }, thickness: 0.5 });
 
-  page.drawRectangle({ x: 0, y: PAGE[1] - 10, width: PAGE[0], height: 10, color: PURPLE });
-  page.drawText("Monte Mayor", { x: LEFT, y, font: bold, size: 18, color: PURPLE });
-  y -= 22;
-  write(`Comprobante de venta N.º ${formatSaleNumber(sale.number)}`, LEFT, bold, 12);
-  y -= 24;
+  // El largo del ticket depende de las líneas: cada una ocupa dos renglones.
+  const height = 225 + QR_SIZE + sale.items.length * 26;
+  const page = pdf.addPage([WIDTH, height]);
+  let y = height - 30;
+
+  const write = (text: string, x: number, font: PDFFont = regular, size = 9) =>
+    page.drawText(clean(text), { x, y, font, size });
+  const right = (text: string, font: PDFFont = regular, size = 9) =>
+    write(text, RIGHT - font.widthOfTextAtSize(clean(text), size), font, size);
+  const center = (text: string, font: PDFFont = regular, size = 9) =>
+    write(text, (WIDTH - font.widthOfTextAtSize(clean(text), size)) / 2, font, size);
+  const separator = () =>
+    page.drawLine({ start: { x: MARGIN, y }, end: { x: RIGHT, y }, thickness: 0.5, dashArray: [3, 2] });
+
+  page.drawRectangle({ x: 0, y: height - 6, width: WIDTH, height: 6, color: PURPLE });
+  center("Monte Mayor", bold, 16);
+  y -= 16;
+  center("Comprobante de venta", regular, 10);
+  y -= 14;
+  center(`N.º ${formatSaleNumber(sale.number)}`, bold, 11);
+  y -= 20;
   for (const detail of [
     `Fecha: ${formatDateTime(sale.date)}`,
     `Cliente: ${sale.customerName}`,
     `Carnet: ${sale.customerNationalId ?? "—"}`,
     sale.online ? "Compra en línea (pago simulado)" : `Atendido por: ${sale.cashierName}`,
   ]) {
-    write(detail, LEFT);
-    y -= 15;
+    write(fit(detail, RIGHT - MARGIN), MARGIN);
+    y -= 13;
   }
+  separator();
 
-  y -= 15;
-  write("Servicio", LEFT, bold);
-  writeRight("Cant.", COLUMNS.quantity, bold);
-  writeRight("Precio", COLUMNS.unitPrice, bold);
-  writeRight("Desc. %", COLUMNS.discount, bold);
-  writeRight("Subtotal", COLUMNS.subtotal, bold);
-  y -= 6;
-  line();
-  // Con un máximo de 20 líneas, todo cabe en una página.
   for (const item of sale.items) {
-    y -= 18;
-    write(fit(item.serviceName, 220), LEFT);
-    writeRight(String(item.quantity), COLUMNS.quantity);
-    writeRight(item.unitPrice, COLUMNS.unitPrice);
-    writeRight(item.discount, COLUMNS.discount);
-    writeRight(item.subtotal, COLUMNS.subtotal);
+    y -= 13;
+    write(fit(item.serviceName, RIGHT - MARGIN, bold), MARGIN, bold);
+    y -= 13;
+    const discount = Number(item.discount) > 0 ? `  (desc. ${item.discount}%)` : "";
+    write(`${item.quantity} x ${item.unitPrice}${discount}`, MARGIN);
+    right(item.subtotal);
   }
+  y -= 8;
+  separator();
+  y -= 18;
+  write("TOTAL", MARGIN, bold, 12);
+  right(`Bs ${sale.total}`, bold, 12);
+
+  const qr = await pdf.embedPng(await qrDataUrl(sale.verificationUrl));
+  y -= QR_SIZE + 14;
+  page.drawImage(qr, { x: (WIDTH - QR_SIZE) / 2, y, width: QR_SIZE, height: QR_SIZE });
   y -= 10;
-  line();
+  center("Escanea para verificar");
   y -= 20;
-  writeRight(`Total: Bs ${sale.total}`, RIGHT, bold);
-  y -= 40;
-  write("Documento de prueba sin valor fiscal.", LEFT, regular, 9);
+  center("Documento de prueba sin valor fiscal.", regular, 8);
 
   return pdf.save();
 }
