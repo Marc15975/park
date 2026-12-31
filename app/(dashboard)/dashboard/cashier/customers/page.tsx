@@ -1,14 +1,7 @@
 import { ActiveButton } from "@/components/active-button";
 import { ModalButton } from "@/components/modals/modal-button";
 import { Badge } from "@/components/ui/badge";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { DataTable } from "@/components/data-table";
 import { listCustomers } from "@/lib/data/users";
 import { setCustomerActive } from "./actions";
 
@@ -23,45 +16,52 @@ export default async function CustomersPage() {
       {users.length === 0 ? (
         <p className="mt-6">Todavía no hay clientes.</p>
       ) : (
-        <Table className="mt-6">
-          <TableHeader>
-            <TableRow>
-              <TableHead>Nombre</TableHead>
-              <TableHead>Carnet</TableHead>
-              <TableHead>Celular</TableHead>
-              <TableHead>Correo</TableHead>
-              <TableHead>Estado</TableHead>
-              <TableHead>Acciones</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {users.map((user) => (
-              <TableRow key={user.id}>
-                <TableCell>
+        <DataTable
+          columns={[
+            { label: "Nombre" },
+            { label: "Carnet" },
+            { label: "Celular" },
+            { label: "Correo" },
+            { label: "Estado" },
+            { label: "Acciones" },
+          ]}
+          rows={users.map((user) => ({
+            id: user.id,
+            search: `${user.firstName} ${user.lastName} ${user.nationalId ?? ""} ${user.phone ?? ""} ${user.email ?? ""}`,
+            cells: {
+              Nombre: (
+                <>
                   {user.firstName} {user.lastName}
-                </TableCell>
-                <TableCell>{user.nationalId ?? "—"}</TableCell>
-                <TableCell>{user.phone ?? "—"}</TableCell>
-                <TableCell>{user.email ?? "—"}</TableCell>
-                <TableCell>
-                  <Badge variant={user.active ? "secondary" : "outline"}>
-                    {user.active ? "Activo" : "Desactivado"}
-                  </Badge>
-                </TableCell>
-                <TableCell>
-                  <div className="flex gap-2">
-                    <ModalButton variant="outline" size="sm" modal={{ type: "customer-form", user, canSetPassword: isAdmin }}>
-                      Editar
-                    </ModalButton>
-                    {isAdmin && (
-                      <ActiveButton active={user.active} action={setCustomerActive.bind(null, user.id, !user.active)} />
-                    )}
-                  </div>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+                </>
+              ),
+              Carnet: user.nationalId ?? "—",
+              Celular: user.phone ?? "—",
+              Correo: user.email ?? "—",
+              Estado: (
+                <Badge variant={user.active ? "secondary" : "outline"}>
+                  {user.active ? "Activo" : "Desactivado"}
+                </Badge>
+              ),
+              Acciones: (
+                <div className="flex gap-2">
+                  <ModalButton
+                    variant="outline"
+                    size="sm"
+                    modal={{ type: "customer-form", user, canSetPassword: isAdmin }}
+                  >
+                    Editar
+                  </ModalButton>
+                  {isAdmin && (
+                    <ActiveButton
+                      active={user.active}
+                      action={setCustomerActive.bind(null, user.id, !user.active)}
+                    />
+                  )}
+                </div>
+              ),
+            },
+          }))}
+        />
       )}
     </>
   );

@@ -41,6 +41,7 @@ Responde en español. Los textos de la interfaz también van en español.
 | `app/(auth)/` | `/login` y `/register` |
 | `app/(dashboard)/dashboard/` | Panel con sesión: `admin/`, `cashier/`, `my-purchases/`, `profile/`, `receipts/` |
 | `components/` | Componentes de interfaz compartidos |
+| `hooks/` | Hooks de React compartidos |
 | `lib/auth/` | Contraseñas, sesiones, permisos e intentos de acceso |
 | `lib/stores/` | Estado de interfaz con Zustand |
 | `lib/storage/` | Almacenamiento de imágenes |
@@ -55,6 +56,9 @@ Responde en español. Los textos de la interfaz también van en español.
 - Los componentes de interfaz son de shadcn/ui, sobre Tailwind 4. Antes de crear uno propio, comprueba si shadcn ya lo tiene.
 - Se añaden con `pnpm dlx shadcn@latest add <componente>` y viven en `components/ui/`.
 - Los componentes propios se arman a partir de ellos y van en `components/`.
+
+- El panel usa el `sidebar` de shadcn. Las secciones del menú y del inicio se declaran en `lib/navigation.ts`.
+- Las listas usan `components/data-table.tsx`, con buscador y páginas. La distribución sigue la del sistema anterior.
 
 ## Modales
 

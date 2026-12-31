@@ -1,6 +1,34 @@
+import Link from "next/link";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireUser } from "@/lib/auth/dal";
+import { navigationFor } from "@/lib/navigation";
 
 export default async function DashboardPage() {
   const user = await requireUser();
-  return <h1 className="text-2xl font-semibold">Hola, {user.firstName}</h1>;
+  const items = navigationFor(user.role).flatMap((group) => group.items);
+
+  return (
+    <>
+      <h1 className="text-2xl font-semibold">Hola, {user.firstName}</h1>
+      <p className="mt-1 text-muted-foreground">¿Qué quieres hacer hoy?</p>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map(({ href, label, description, icon: Icon }) => (
+          <li key={href}>
+            <Link
+              href={href}
+              className="block h-full rounded-xl focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              <Card className="h-full transition-colors hover:bg-muted/50">
+                <CardHeader>
+                  <Icon className="mb-2 size-6 text-muted-foreground" />
+                  <CardTitle>{label}</CardTitle>
+                  <CardDescription>{description}</CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }

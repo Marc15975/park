@@ -2,14 +2,7 @@ import { connection } from "next/server";
 import { DeleteButton } from "@/components/delete-button";
 import { ModalButton } from "@/components/modals/modal-button";
 import { Badge } from "@/components/ui/badge";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { DataTable } from "@/components/data-table";
 import { getShiftOptions, listShifts } from "@/lib/data/shifts";
 import { formatDay, todayInLaPaz } from "@/lib/format";
 import { shiftStatus } from "@/lib/validation/shift";
@@ -34,45 +27,47 @@ export default async function OperatorsPage() {
       {shifts.length === 0 ? (
         <p className="mt-6">Todavía no hay turnos.</p>
       ) : (
-        <Table className="mt-6">
-          <TableHeader>
-            <TableRow>
-              <TableHead>Persona</TableHead>
-              <TableHead>Servicio</TableHead>
-              <TableHead>Desde</TableHead>
-              <TableHead>Hasta</TableHead>
-              <TableHead>Estado</TableHead>
-              <TableHead>Acciones</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {shifts.map((shift) => {
-              const status = shiftStatus(shift.startDate, shift.endDate, today);
-              return (
-                <TableRow key={shift.id}>
-                  <TableCell>{shift.userName}</TableCell>
-                  <TableCell>{shift.serviceName}</TableCell>
-                  <TableCell>{formatDay(shift.startDate)}</TableCell>
-                  <TableCell>{formatDay(shift.endDate)}</TableCell>
-                  <TableCell>
-                    <Badge variant={status === "finished" ? "outline" : "secondary"}>{STATUS[status]}</Badge>
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-start gap-2">
-                      <ModalButton variant="outline" size="sm" modal={{ type: "shift-form", shift, ...options }}>
-                        Editar
-                      </ModalButton>
-                      <DeleteButton
-                        title={`¿Borrar el turno de ${shift.userName} en «${shift.serviceName}»?`}
-                        action={deleteShift.bind(null, shift.id)}
-                      />
-                    </div>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-          </TableBody>
-        </Table>
+        <DataTable
+          columns={[
+            { label: "Persona" },
+            { label: "Servicio" },
+            { label: "Desde" },
+            { label: "Hasta" },
+            { label: "Estado" },
+            { label: "Acciones" },
+          ]}
+          rows={shifts.map((shift) => {
+            const status = shiftStatus(shift.startDate, shift.endDate, today);
+            return {
+              id: shift.id,
+              search: `${shift.userName} ${shift.serviceName}`,
+              cells: {
+                Persona: shift.userName,
+                Servicio: shift.serviceName,
+                Desde: formatDay(shift.startDate),
+                Hasta: formatDay(shift.endDate),
+                Estado: (
+                  <Badge variant={status === "finished" ? "outline" : "secondary"}>{STATUS[status]}</Badge>
+                ),
+                Acciones: (
+                  <div className="flex items-start gap-2">
+                    <ModalButton
+                      variant="outline"
+                      size="sm"
+                      modal={{ type: "shift-form", shift, ...options }}
+                    >
+                      Editar
+                    </ModalButton>
+                    <DeleteButton
+                      title={`¿Borrar el turno de ${shift.userName} en «${shift.serviceName}»?`}
+                      action={deleteShift.bind(null, shift.id)}
+                    />
+                  </div>
+                ),
+              },
+            };
+          })}
+        />
       )}
     </>
   );
