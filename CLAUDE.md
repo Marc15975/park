@@ -39,7 +39,7 @@ Responde en español. Los textos de la interfaz también van en español.
 | Carpeta | Contenido |
 |---|---|
 | `app/(auth)/` | `/login` y `/register` |
-| `app/(dashboard)/dashboard/` | Panel con sesión: `admin/`, `cashier/`, `my-purchases/` |
+| `app/(dashboard)/dashboard/` | Panel con sesión: `admin/`, `cashier/`, `my-purchases/`, `profile/`, `receipts/` |
 | `components/` | Componentes de interfaz compartidos |
 | `lib/auth/` | Contraseñas, sesiones, permisos e intentos de acceso |
 | `lib/stores/` | Estado de interfaz con Zustand |
@@ -97,6 +97,7 @@ Responde en español. Los textos de la interfaz también van en español.
 - Cantidad: entero de 1 o más. Descuento: entre 0 y 100.
 - Copia el precio al detalle para conservar el histórico.
 - Guarda la venta y sus detalles en una sola transacción. La numeración la asigna la base.
+- El cliente ve solo sus comprobantes, el cajero los de las ventas que registró y el Admin todos.
 - El documento se llama "comprobante de venta", no factura fiscal. No uses NIT, autorización ni código de control que parezcan reales.
 - Las fechas de negocio usan la zona `America/La_Paz`.
 

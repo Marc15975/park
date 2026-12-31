@@ -1,11 +1,12 @@
-import { requireAccess } from "@/lib/auth/dal";
+import { SalesTable } from "@/components/sales-table";
+import { listMyPurchases } from "@/lib/data/sales";
 
 export default async function MyPurchasesPage() {
-  await requireAccess("/dashboard/my-purchases");
+  const sales = await listMyPurchases();
   return (
     <>
       <h1 className="text-2xl font-semibold">Mis compras</h1>
-      <p className="mt-2">Aquí aparecerán tus compras y comprobantes.</p>
+      {sales.length === 0 ? <p className="mt-6">Todavía no tienes compras.</p> : <SalesTable sales={sales} />}
     </>
   );
 }

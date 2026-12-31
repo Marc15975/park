@@ -34,7 +34,14 @@ export type CustomerModal = {
   canSetPassword: boolean;
 };
 
+export type SaleModal = {
+  type: "sale-form";
+  customers: { id: number; label: string }[];
+  services: { id: number; name: string; price: string }[];
+};
+
 export type Modal =
+  | SaleModal
   | CategoryModal
   | ServiceModal
   | StaffModal

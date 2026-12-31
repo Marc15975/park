@@ -5,14 +5,16 @@ import { useEffect } from "react";
 import { CategoryForm } from "@/app/(dashboard)/dashboard/admin/categories/category-form";
 import { ServiceForm } from "@/app/(dashboard)/dashboard/admin/services/service-form";
 import { StaffForm } from "@/app/(dashboard)/dashboard/admin/users/staff-form";
+import { SaleForm } from "@/app/(dashboard)/dashboard/cashier/sales/sale-form";
 import { CustomerForm } from "@/app/(dashboard)/dashboard/cashier/customers/customer-form";
 import { PasswordForm } from "@/app/(dashboard)/dashboard/profile/password-form";
 import { ProfileForm } from "@/app/(dashboard)/dashboard/profile/profile-form";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useModalStore, type Modal } from "@/lib/stores/modal-store";
+import { cn } from "@/lib/utils";
 
 // Para un modal nuevo: añade su tipo en el store y su caso aquí.
-function renderModal(modal: Modal) {
+function renderModal(modal: Modal): { title: string; body: React.ReactNode; wide?: boolean } {
   switch (modal.type) {
     case "category-form":
       return {
@@ -34,6 +36,12 @@ function renderModal(modal: Modal) {
         title: modal.user ? "Editar cliente" : "Nuevo cliente",
         body: <CustomerForm user={modal.user} canSetPassword={modal.canSetPassword} />,
       };
+    case "sale-form":
+      return {
+        title: "Nueva venta",
+        body: <SaleForm customers={modal.customers} services={modal.services} />,
+        wide: true,
+      };
     case "profile-form":
       return { title: "Editar perfil", body: <ProfileForm person={modal.person} /> };
     case "password-form":
@@ -52,7 +60,7 @@ export function GlobalModal() {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && closeModal()}>
       {content && (
-        <DialogContent className="max-h-[90vh] overflow-y-auto">
+        <DialogContent className={cn("max-h-[90vh] overflow-y-auto", content.wide && "sm:max-w-2xl")}>
           <DialogHeader>
             <DialogTitle>{content.title}</DialogTitle>
           </DialogHeader>

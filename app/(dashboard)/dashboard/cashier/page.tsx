@@ -7,10 +7,14 @@ export default async function CashierPage() {
   return (
     <>
       <h1 className="text-2xl font-semibold">Caja</h1>
-      <Link href="/dashboard/cashier/customers" className={buttonVariants({ variant: "outline", className: "mt-4" })}>
-        Clientes
-      </Link>
-      <p className="mt-4 text-sm">El registro de ventas llegará en la próxima fase.</p>
+      <div className="mt-4 flex gap-2">
+        <Link href="/dashboard/cashier/sales" className={buttonVariants()}>
+          Ventas
+        </Link>
+        <Link href="/dashboard/cashier/customers" className={buttonVariants({ variant: "outline" })}>
+          Clientes
+        </Link>
+      </div>
     </>
   );
 }
