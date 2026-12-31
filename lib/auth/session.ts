@@ -41,7 +41,7 @@ export async function readSessionUser() {
   await connection();
   const session = await db.session.findFirst({
     where: { id: hashToken(token), expiresAt: { gt: new Date() }, user: { active: true } },
-    select: { user: { select: { id: true, firstName: true, role: true } } },
+    select: { user: { select: { id: true, firstName: true, lastName: true, email: true, role: true } } },
   });
   return session?.user ?? null;
 }

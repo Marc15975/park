@@ -6,7 +6,7 @@ import { Attractions, ParkFigures } from "@/components/public/park-sections";
 import { ABOUT_IMAGE, HERO_IMAGE } from "@/lib/home-images";
 
 const serif = "font-heading font-bold";
-const button = "rounded-sm px-7 py-3.5 text-sm font-medium tracking-wide uppercase transition-colors";
+const button = "rounded-sm px-7 py-3.5 text-sm font-medium transition-colors";
 
 const STEPS = [
   { icon: UserPlus, title: "Crea tu cuenta", text: "Regístrate gratis con tu correo." },
@@ -20,7 +20,7 @@ export default function Home() {
       <section className="relative flex h-svh min-h-[38rem] items-center justify-center overflow-hidden bg-[#232323] px-4 pt-20 pb-24 text-center text-white">
         <Image src={HERO_IMAGE} alt="" fill loading="eager" fetchPriority="high" unoptimized className="object-cover" />
         <div className="relative">
-          <h1 className={`${serif} text-4xl uppercase [text-shadow:0_4px_12px_rgb(0_0_0/0.3)] sm:text-6xl lg:text-[80px]`}>
+          <h1 className={`${serif} text-4xl tracking-tight [text-shadow:0_4px_12px_rgb(0_0_0/0.3)] sm:text-6xl lg:text-[80px]`}>
             Bienvenido
           </h1>
           <div className="mx-auto mt-7 mb-5 h-[3px] w-[60px] bg-[#41a451]" />
@@ -40,7 +40,7 @@ export default function Home() {
 
       <div className="relative z-10 mx-auto -mt-24 max-w-[1200px] px-4">
         <div className="rounded-md bg-white px-4 py-10 text-center shadow-[0_20px_40px_rgb(0_0_0/0.15)]">
-          <h2 className={`${serif} text-4xl uppercase sm:text-6xl`}>Monte mayor</h2>
+          <h2 className={`${serif} text-4xl tracking-tight sm:text-6xl`}>Monte Mayor</h2>
           <Suspense>
             <ParkFigures />
           </Suspense>

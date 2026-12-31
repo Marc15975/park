@@ -9,7 +9,7 @@ export default function CatalogPage() {
   return (
     <>
       <header className="bg-[#232323] px-4 pt-36 pb-20 text-center text-white">
-        <h1 className="text-4xl font-bold uppercase sm:text-5xl">Catálogo</h1>
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Catálogo</h1>
         <div className="mx-auto mt-5 h-[3px] w-[60px] bg-[#41a451]" />
         <p className="mt-4 font-light">Atracciones y entradas con sus precios.</p>
       </header>

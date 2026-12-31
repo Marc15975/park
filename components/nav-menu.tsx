@@ -24,6 +24,8 @@ export function NavMenu({ role }: { role: Role }) {
       <SidebarMenuItem key={href}>
         <SidebarMenuButton
           isActive={active}
+          // Con el menú reducido a iconos, el nombre aparece al pasar el ratón.
+          tooltip={label}
           className="data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground"
           // En el móvil el menú es un panel: se cierra al elegir.
           render={

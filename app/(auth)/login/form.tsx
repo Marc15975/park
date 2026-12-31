@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { Lock, Mail } from "lucide-react";
 import { FormField } from "@/components/form-field";
 import { Button } from "@/components/ui/button";
 import { FieldError, FieldGroup } from "@/components/ui/field";
@@ -17,6 +18,9 @@ export function LoginForm() {
       )}
       <FormField
         label="Correo"
+        icon={<Mail />}
+        placeholder="tu@correo.com"
+        className="h-11"
         name="email"
         type="email"
         autoComplete="email"
@@ -26,13 +30,15 @@ export function LoginForm() {
       />
       <FormField
         label="Contraseña"
+        icon={<Lock />}
+        className="h-11"
         name="password"
         type="password"
         autoComplete="current-password"
         required
         errors={state.errors?.password}
       />
-      <Button type="submit" size="lg" disabled={pending}>
+      <Button type="submit" size="lg" className="h-11" disabled={pending}>
         {pending ? "Ingresando…" : "Ingresar"}
       </Button>
       </FieldGroup>

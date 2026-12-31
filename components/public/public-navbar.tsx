@@ -40,7 +40,7 @@ export function PublicNavbar() {
             <FerrisWheel className="size-8 text-[#41a451]" />
             Monte Mayor
           </Link>
-        <nav className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[15px] leading-[18px] font-medium tracking-wide uppercase">
+        <nav className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[15px] leading-[18px] font-medium">
           {LINKS.map(({ href, label }) => (
             <Link
               key={href}
