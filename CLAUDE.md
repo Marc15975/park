@@ -40,7 +40,7 @@ Responde en español. Los textos de la interfaz también van en español.
 |---|---|
 | `app/(auth)/` | `/login` y `/register` |
 | `app/(public)/` | Portada y `/catalog`, sin sesión. Su diseño parte del sistema anterior y lo mejora. No inventes datos del parque (horarios, dirección, opiniones) |
-| `app/(dashboard)/dashboard/` | Panel con sesión: `admin/`, `cashier/`, `my-purchases/`, `profile/`, `receipts/` |
+| `app/(dashboard)/dashboard/` | Panel con sesión: `admin/`, `cashier/`, `my-purchases/`, `buy/`, `profile/`, `receipts/` |
 | `components/` | Componentes de interfaz compartidos |
 | `hooks/` | Hooks de React compartidos |
 | `lib/auth/` | Contraseñas, sesiones, permisos e intentos de acceso |
@@ -117,6 +117,12 @@ Responde en español. Los textos de la interfaz también van en español.
 
 - Solo el Admin. El periodo se toma en hora de La Paz, con los dos días incluidos, y no pasa de un año.
 - La exportación es CSV (`;`, BOM, coma decimal) desde un Route Handler. Neutraliza las celdas que empiecen como una fórmula.
+
+## Compra en línea
+
+- Solo un Cliente, y para sí mismo. El pago es simulado: no pidas ni guardes datos de pago.
+- Sin descuentos. La venta se guarda con canal `ONLINE` y sin cajero.
+- El carrito (`lib/stores/cart-store.ts`) guarda solo ids y cantidades; los precios los pone el servidor.
 
 ## Orden de trabajo
 

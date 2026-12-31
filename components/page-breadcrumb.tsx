@@ -15,6 +15,7 @@ import { navigationFor } from "@/lib/navigation";
 // Solo nombres de secciones: la lista completa no da acceso a nada.
 const SECTIONS = navigationFor("ADMIN").flatMap((group) => group.items);
 const EXTRA = [
+  { href: "/dashboard/buy", label: "Comprar" },
   { href: "/dashboard/profile", label: "Mi perfil" },
   { href: "/dashboard/receipts", label: "Comprobante" },
   { href: "/dashboard/admin", label: "Administración" },

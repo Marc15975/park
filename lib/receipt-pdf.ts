@@ -40,7 +40,7 @@ export async function createReceiptPdf(sale: Receipt) {
     `Fecha: ${formatDateTime(sale.date)}`,
     `Cliente: ${sale.customerName}`,
     `Carnet: ${sale.customerNationalId ?? "—"}`,
-    `Atendido por: ${sale.cashierName}`,
+    sale.online ? "Compra en línea (pago simulado)" : `Atendido por: ${sale.cashierName}`,
   ]) {
     write(detail, LEFT);
     y -= 15;

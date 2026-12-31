@@ -4,6 +4,7 @@ import {
   HardHat,
   House,
   ShoppingBag,
+  ShoppingCart,
   Tags,
   Ticket,
   UserCog,
@@ -13,15 +14,30 @@ import {
 import type { Role } from "@/generated/prisma/enums";
 import { canAccess, SECTIONS, type Section } from "@/lib/auth/roles";
 
-export type NavItem = { href: string; label: string; description: string; icon: LucideIcon };
+export type NavItem = {
+  href: string;
+  label: string;
+  description: string;
+  icon: LucideIcon;
+  /** Solo se muestra a ese rol. */
+  only?: Role;
+};
 export type NavGroup = { label: string; href: string; items: NavItem[] };
 
 export const HOME = { href: "/dashboard", label: "Inicio", icon: House };
 
-const GROUPS: { section: Section; items: NavItem[] }[] = [
+const GROUPS: { section: Section; title?: string; items: NavItem[] }[] = [
   {
     section: "/dashboard/my-purchases",
+    title: "Compras",
     items: [
+      {
+        href: "/dashboard/buy",
+        label: "Comprar",
+        description: "Compra tus entradas en línea",
+        icon: ShoppingCart,
+        only: "CUSTOMER",
+      },
       {
         href: "/dashboard/my-purchases",
         label: "Mis compras",
@@ -86,9 +102,9 @@ const GROUPS: { section: Section; items: NavItem[] }[] = [
 
 /** Solo decide qué enlaces mostrar. Cada página comprueba el permiso por su cuenta. */
 export function navigationFor(role: Role): NavGroup[] {
-  return GROUPS.filter((group) => canAccess(role, group.section)).map(({ section, items }) => ({
-    label: SECTIONS[section].title,
+  return GROUPS.filter((group) => canAccess(role, group.section)).map(({ section, title, items }) => ({
+    label: title ?? SECTIONS[section].title,
     href: section,
-    items,
+    items: items.filter((item) => !item.only || item.only === role),
   }));
 }

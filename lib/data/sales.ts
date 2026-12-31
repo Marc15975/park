@@ -76,7 +76,10 @@ export async function findReceipt(rawNumber: string) {
     date: sale.date,
     customerName: sale.customerName,
     customerNationalId: sale.customerNationalId,
-    cashierName: `${sale.cashier.firstName} ${sale.cashier.lastName ?? ""}`.trim(),
+    online: sale.channel === "ONLINE",
+    cashierName: sale.cashier
+      ? `${sale.cashier.firstName} ${sale.cashier.lastName ?? ""}`.trim()
+      : "Compra en línea",
     total: sale.total.toFixed(2),
     items: sale.items.map((item) => ({
       id: item.id,

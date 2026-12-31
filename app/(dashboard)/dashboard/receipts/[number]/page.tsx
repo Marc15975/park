@@ -22,8 +22,8 @@ export default async function ReceiptPage({ params }: PageProps<"/dashboard/rece
         <dd>{sale.customerName}</dd>
         <dt className="text-muted-foreground">Carnet</dt>
         <dd>{sale.customerNationalId ?? "—"}</dd>
-        <dt className="text-muted-foreground">Atendido por</dt>
-        <dd>{sale.cashierName}</dd>
+        <dt className="text-muted-foreground">{sale.online ? "Canal" : "Atendido por"}</dt>
+        <dd>{sale.online ? "En línea (pago simulado)" : sale.cashierName}</dd>
       </dl>
       <Table className="mt-6">
         <TableHeader>

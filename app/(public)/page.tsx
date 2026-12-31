@@ -10,7 +10,7 @@ const button = "rounded-sm px-7 py-3.5 text-sm font-medium transition-colors";
 
 const STEPS = [
   { icon: UserPlus, title: "Crea tu cuenta", text: "Regístrate gratis con tu correo." },
-  { icon: Ticket, title: "Compra en caja", text: "Da tu nombre o carnet y elige tus atracciones." },
+  { icon: Ticket, title: "Compra tus entradas", text: "En línea con pago simulado, o en caja con tu nombre o carnet." },
   { icon: ReceiptText, title: "Guarda tu comprobante", text: "Revísalo y descárgalo en PDF desde «Mis compras»." },
 ];
 

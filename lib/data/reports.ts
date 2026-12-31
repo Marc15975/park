@@ -35,7 +35,7 @@ export async function getSalesReport(range: Range) {
     }),
   ]);
   const cashiers = await db.user.findMany({
-    where: { id: { in: byCashier.map((row) => row.cashierId) } },
+    where: { id: { in: byCashier.flatMap((row) => row.cashierId ?? []) } },
     select: { id: true, firstName: true, lastName: true },
   });
   const names = new Map(cashiers.map((user) => [user.id, fullName(user)]));
@@ -49,8 +49,8 @@ export async function getSalesReport(range: Range) {
       total: row._sum.subtotal?.toFixed(2) ?? "0.00",
     })),
     byCashier: byCashier.map((row) => ({
-      id: row.cashierId,
-      name: names.get(row.cashierId) ?? "—",
+      id: row.cashierId ?? 0,
+      name: row.cashierId === null ? "En línea" : (names.get(row.cashierId) ?? "—"),
       count: row._count,
       total: row._sum.total?.toFixed(2) ?? "0.00",
     })),
@@ -74,7 +74,7 @@ export async function listSaleLines(range: Range) {
     date: item.sale.date,
     customerName: item.sale.customerName,
     customerNationalId: item.sale.customerNationalId ?? "",
-    cashierName: fullName(item.sale.cashier),
+    cashierName: item.sale.cashier ? fullName(item.sale.cashier) : "En línea",
     serviceName: item.serviceName,
     unitPrice: item.unitPrice.toFixed(2),
     quantity: item.quantity,

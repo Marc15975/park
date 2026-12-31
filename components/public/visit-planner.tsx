@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { FerrisWheel, Minus, Plus } from "lucide-react";
+import { FerrisWheel } from "lucide-react";
+import { QuantityStepper } from "@/components/quantity-stepper";
 import { Button } from "@/components/ui/button";
-import { fromCents, subtotalCents, sumCents } from "@/lib/money";
+import { useCart } from "@/lib/stores/use-cart";
 import { cn } from "@/lib/utils";
 
-const MAX = 20;
 const serif = "font-heading font-bold";
 
 type Category = {
@@ -17,22 +17,12 @@ type Category = {
   services: { id: number; name: string; description: string | null; price: string; image: string | null }[];
 };
 
-/** Calculadora para el visitante: no guarda nada ni compra, solo suma los precios del catálogo. */
+/** El visitante arma su visita; la selección se recuerda hasta que la compre en línea. */
 export function VisitPlanner({ categories }: { categories: Category[] }) {
   const [filter, setFilter] = useState<number | null>(null);
-  const [quantities, setQuantities] = useState<Record<number, number>>({});
-
   const all = categories.flatMap((category) => category.services);
   const visible = filter === null ? all : (categories.find((c) => c.id === filter)?.services ?? []);
-  const chosen = all.filter((service) => quantities[service.id]);
-  const total = sumCents(chosen.map((s) => subtotalCents(s.price, quantities[s.id], "0")));
-  const tickets = chosen.reduce((sum, service) => sum + quantities[service.id], 0);
-
-  const change = (id: number, step: number) =>
-    setQuantities((current) => ({
-      ...current,
-      [id]: Math.min(MAX, Math.max(0, (current[id] ?? 0) + step)),
-    }));
+  const { quantities, add, clear, chosen, count, total } = useCart(all);
 
   return (
     <>
@@ -75,31 +65,12 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
               <div className="flex flex-1 flex-col p-5">
                 <h3 className={`${serif} text-xl`}>{service.name}</h3>
                 <p className="mt-1 flex-1 text-sm font-light text-[#444]">{service.description}</p>
-                <div className="mt-4 flex items-center justify-end gap-3">
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="ghost"
-                    aria-label={`Quitar ${service.name}`}
-                    disabled={quantity === 0}
-                    onClick={() => change(service.id, -1)}
-                    className="rounded-sm bg-[#f0f0f0] text-[#151515]"
-                  >
-                    <Minus />
-                  </Button>
-                  <output aria-label={`Cantidad de ${service.name}`} className="w-6 text-center font-semibold">
-                    {quantity}
-                  </output>
-                  <Button
-                    type="button"
-                    size="icon"
-                    aria-label={`Agregar ${service.name}`}
-                    disabled={quantity === MAX}
-                    onClick={() => change(service.id, 1)}
-                    className="rounded-sm bg-[#6d3a8c] text-white hover:bg-[#8b52ad]"
-                  >
-                    <Plus />
-                  </Button>
+                <div className="mt-4 flex justify-end">
+                  <QuantityStepper
+                    name={service.name}
+                    quantity={quantity}
+                    onStep={(step) => add(service.id, step)}
+                  />
                 </div>
               </div>
             </li>
@@ -107,25 +78,31 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
         })}
       </ul>
 
-      {tickets > 0 && (
+      {count > 0 && (
         // Se queda pegado abajo mientras se recorren las atracciones.
-        <div data-visit-total className="sticky bottom-4 z-10 mt-8 flex flex-wrap items-center justify-between gap-4 rounded-md bg-[#1f1938] p-5 pr-6 text-white shadow-2xl">
+        <div
+          data-visit-total
+          className="sticky bottom-4 z-10 mt-8 flex flex-wrap items-center justify-between gap-4 rounded-md bg-[#1f1938] p-5 pr-6 text-white shadow-2xl"
+        >
           <div>
             <p className="text-sm font-light text-white/70">
-              Tu visita: {tickets} {tickets === 1 ? "entrada" : "entradas"} ·{" "}
-              {chosen.map((service) => `${quantities[service.id]} × ${service.name}`).join(", ")}
+              Tu visita: {count} {count === 1 ? "entrada" : "entradas"} ·{" "}
+              {chosen.map((item) => `${item.quantity} × ${item.name}`).join(", ")}
             </p>
             <p aria-live="polite" className={`${serif} mt-1 text-3xl`}>
-              Total: Bs {fromCents(total)}
+              Total: Bs {total}
             </p>
-            <p className="text-xs font-light text-white/60">Precio referencial. La compra se hace en caja.</p>
+            <p className="text-xs font-light text-white/60">Puedes pagarlo en línea (simulado) o en caja.</p>
           </div>
           <div className="flex items-center gap-4">
-            <button type="button" onClick={() => setQuantities({})} className="text-sm underline">
+            <button type="button" onClick={clear} className="text-sm underline">
               Vaciar
             </button>
-            <Link href="/register" className="rounded-sm bg-[#6d3a8c] px-4 py-2.5 text-sm font-medium hover:bg-[#8b52ad]">
-              Crear mi cuenta
+            <Link
+              href="/dashboard/buy"
+              className="rounded-sm bg-[#6d3a8c] px-4 py-2.5 text-sm font-medium hover:bg-[#8b52ad]"
+            >
+              Comprar en línea
             </Link>
           </div>
         </div>

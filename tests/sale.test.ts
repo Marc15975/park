@@ -48,6 +48,7 @@ describe("comprobante", () => {
       customerName: "Ñandú 🎢 漢字",
       customerNationalId: null,
       cashierName: "Cajero",
+      online: false,
       total: "10.00",
       items: [{ id: 1, serviceName: "Entrada ".repeat(20), unitPrice: "10.00", quantity: 1, discount: "0.00", subtotal: "10.00" }],
     });
