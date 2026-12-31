@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Monte Mayor",
+  title: "Monte Mayor · Parque de atracciones",
   description: "Entradas y servicios del parque de atracciones Monte Mayor",
 };
 
