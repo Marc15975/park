@@ -95,7 +95,7 @@ export function CatalogBrowser({ categories }: { categories: Category[] }) {
           {services.map((service) => (
             <li
               key={service.id}
-              className="group flex flex-col overflow-hidden rounded-md border bg-card shadow-sm transition hover:border-[#41a451] hover:shadow-xl"
+              className="group flex flex-col overflow-hidden rounded-md border bg-card shadow-sm transition hover:border-[#c79be8] hover:shadow-xl"
             >
               <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-linear-to-br from-[#2b2350] to-[#8a4a6e]">
                 {service.image ? (
@@ -123,7 +123,7 @@ export function CatalogBrowser({ categories }: { categories: Category[] }) {
         </ul>
       )}
 
-      <div className="mt-12 flex flex-col items-center gap-4 rounded-md bg-[#323232] p-8 text-center text-white">
+      <div className="mt-12 flex flex-col items-center gap-4 rounded-md bg-[#1f1938] p-8 text-center text-white">
         <p className="font-heading text-2xl font-bold">¿Cuánto costará tu visita?</p>
         <Link href="/#visit" className={buttonVariants({ size: "lg", className: "px-6" })}>
           Arma tu visita

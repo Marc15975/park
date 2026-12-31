@@ -15,14 +15,14 @@ async function currentYear() {
 export async function PublicFooter() {
   const year = await currentYear();
   return (
-    <footer className="bg-[#323232] px-4 py-16 text-center text-white lg:pt-[120px] lg:pb-[110px]">
+    <footer className="bg-[#1f1938] px-4 py-16 text-center text-white lg:pt-[120px] lg:pb-[110px]">
       <ul className="flex justify-center gap-10">
         {SOCIAL.map(({ label, href, path }) => (
           <li key={label}>
             <a
               href={href}
               aria-label={label}
-              className="flex size-12 items-center justify-center rounded-full bg-white/5 transition-colors hover:bg-[#41a451]"
+              className="flex size-12 items-center justify-center rounded-full bg-white/5 transition-colors hover:bg-[#8b52ad]"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5">
                 <path d={path} />

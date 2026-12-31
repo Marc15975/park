@@ -8,9 +8,9 @@ export const metadata: Metadata = { title: "Catálogo · Monte Mayor" };
 export default function CatalogPage() {
   return (
     <>
-      <header className="bg-[#232323] px-4 pt-36 pb-20 text-center text-white">
+      <header className="bg-[#171231] px-4 pt-36 pb-20 text-center text-white">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Catálogo</h1>
-        <div className="mx-auto mt-5 h-[3px] w-[60px] bg-[#41a451]" />
+        <div className="mx-auto mt-5 h-[3px] w-[60px] bg-[#c79be8]" />
         <p className="mt-4 font-light">Atracciones y entradas con sus precios.</p>
       </header>
       <div className="mx-auto -mt-8 max-w-[1200px] px-4 pb-24">

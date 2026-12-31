@@ -12,11 +12,11 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <main className="grid flex-1 bg-card lg:grid-cols-2">
       {/* En el móvil este panel se oculta: queda solo el formulario. */}
-      <aside className="relative hidden overflow-hidden bg-[#232323] text-white lg:flex lg:flex-col lg:justify-between">
+      <aside className="relative hidden overflow-hidden bg-[#171231] text-white lg:flex lg:flex-col lg:justify-between">
         <Image src={HERO_IMAGE} alt="" fill loading="eager" unoptimized className="object-cover object-[75%]" />
         <div className="absolute inset-0 bg-linear-to-b from-black/50 via-transparent to-black/70" />
         <Link href="/" className="relative flex items-center gap-2 p-10 font-heading text-2xl font-bold">
-          <FerrisWheel className="size-8 text-[#41a451]" />
+          <FerrisWheel className="size-8 text-[#c79be8]" />
           Monte Mayor
         </Link>
         <div className="relative p-10">
@@ -24,7 +24,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <ul className="mt-6 space-y-3 text-sm text-white/90">
             {HIGHLIGHTS.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-3">
-                <span className="flex size-9 items-center justify-center rounded-sm bg-[#2f7d3b]">
+                <span className="flex size-9 items-center justify-center rounded-sm bg-[#6d3a8c]">
                   <Icon className="size-4" />
                 </span>
                 {text}

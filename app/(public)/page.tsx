@@ -17,18 +17,18 @@ const STEPS = [
 export default function Home() {
   return (
     <>
-      <section className="relative flex h-svh min-h-[38rem] items-center justify-center overflow-hidden bg-[#232323] px-4 pt-20 pb-24 text-center text-white">
+      <section className="relative flex h-svh min-h-[38rem] items-center justify-center overflow-hidden bg-[#171231] px-4 pt-20 pb-24 text-center text-white">
         <Image src={HERO_IMAGE} alt="" fill loading="eager" fetchPriority="high" unoptimized className="object-cover" />
         <div className="relative">
           <h1 className={`${serif} text-4xl tracking-tight [text-shadow:0_4px_12px_rgb(0_0_0/0.3)] sm:text-6xl lg:text-[80px]`}>
             Bienvenido
           </h1>
-          <div className="mx-auto mt-7 mb-5 h-[3px] w-[60px] bg-[#41a451]" />
+          <div className="mx-auto mt-7 mb-5 h-[3px] w-[60px] bg-[#c79be8]" />
           <p className="mx-auto max-w-[550px] text-lg leading-[30px] font-light">
             Al sistema de venta de entradas para parques de atracción más chévere en Bolivia.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
-            <a href="#visit" className={`${button} bg-[#2f7d3b] hover:bg-[#41a451]`}>
+            <a href="#visit" className={`${button} bg-[#6d3a8c] hover:bg-[#8b52ad]`}>
               Arma tu visita
             </a>
             <Link href="/catalog" className={`${button} border border-white/70 hover:bg-white hover:text-[#151515]`}>
@@ -63,9 +63,9 @@ export default function Home() {
           <ol className="mt-12 grid gap-10 md:grid-cols-3">
             {STEPS.map(({ icon: Icon, title, text }, index) => (
               <li key={title} className="reveal text-center">
-                <span className="relative mx-auto flex size-20 items-center justify-center rounded-full bg-[#f5f5f5] text-[#2f7d3b]">
+                <span className="relative mx-auto flex size-20 items-center justify-center rounded-full bg-[#f6f4f9] text-[#6d3a8c]">
                   <Icon className="size-9" />
-                  <span className="absolute -top-1 -right-1 flex size-7 items-center justify-center rounded-full bg-[#323232] text-sm font-semibold text-white">
+                  <span className="absolute -top-1 -right-1 flex size-7 items-center justify-center rounded-full bg-[#1f1938] text-sm font-semibold text-white">
                     {index + 1}
                   </span>
                 </span>

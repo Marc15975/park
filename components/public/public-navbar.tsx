@@ -32,12 +32,12 @@ export function PublicNavbar() {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-20 text-white transition-all",
-          solid ? "bg-[#323232] py-4 shadow-lg" : "bg-white/10 py-6",
+          solid ? "bg-[#1f1938] py-4 shadow-lg" : "bg-white/10 py-6",
         )}
       >
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4">
           <Link href="/" className="flex items-center gap-2 font-heading text-2xl font-bold">
-            <FerrisWheel className="size-8 text-[#41a451]" />
+            <FerrisWheel className="size-8 text-[#c79be8]" />
             Monte Mayor
           </Link>
         <nav className="flex flex-wrap items-center gap-x-8 gap-y-2 text-[15px] leading-[18px] font-medium">
@@ -47,14 +47,14 @@ export function PublicNavbar() {
               href={href}
               aria-current={pathname === href ? "page" : undefined}
               className={cn(
-                "transition-colors hover:text-[#41a451] aria-[current=page]:text-[#41a451]",
+                "transition-colors hover:text-[#c79be8] aria-[current=page]:text-[#c79be8]",
                 href === "/" && "max-sm:hidden",
               )}
             >
               {label}
             </Link>
           ))}
-          <Link href="/register" className="rounded-sm bg-[#2f7d3b] px-4 py-2.5 transition-colors hover:bg-[#41a451]">
+          <Link href="/register" className="rounded-sm bg-[#6d3a8c] px-4 py-2.5 transition-colors hover:bg-[#8b52ad]">
             Crear cuenta
           </Link>
         </nav>
@@ -65,7 +65,7 @@ export function PublicNavbar() {
           type="button"
           aria-label="Volver arriba"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed right-10 bottom-10 z-20 flex [body:has([data-visit-total])_&]:hidden size-[60px] items-center justify-center rounded-sm bg-[#41a451] text-white transition-colors hover:bg-[#323232]"
+          className="fixed right-10 bottom-10 z-20 flex [body:has([data-visit-total])_&]:hidden size-[60px] items-center justify-center rounded-sm bg-[#c79be8] text-white transition-colors hover:bg-[#1f1938]"
         >
           <ChevronUp className="size-6" />
         </button>

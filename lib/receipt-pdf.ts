@@ -5,7 +5,7 @@ import { formatDateTime, formatSaleNumber } from "./format";
 const PAGE: [number, number] = [595, 842]; // A4
 const LEFT = 50;
 const RIGHT = 545;
-const GREEN = rgb(0.18, 0.49, 0.23);
+const PURPLE = rgb(0.43, 0.23, 0.55);
 // Posición derecha de cada columna numérica.
 const COLUMNS = { quantity: 320, unitPrice: 395, discount: 465, subtotal: RIGHT };
 
@@ -31,8 +31,8 @@ export async function createReceiptPdf(sale: Receipt) {
   };
   const line = () => page.drawLine({ start: { x: LEFT, y }, end: { x: RIGHT, y }, thickness: 0.5 });
 
-  page.drawRectangle({ x: 0, y: PAGE[1] - 10, width: PAGE[0], height: 10, color: GREEN });
-  page.drawText("Monte Mayor", { x: LEFT, y, font: bold, size: 18, color: GREEN });
+  page.drawRectangle({ x: 0, y: PAGE[1] - 10, width: PAGE[0], height: 10, color: PURPLE });
+  page.drawText("Monte Mayor", { x: LEFT, y, font: bold, size: 18, color: PURPLE });
   y -= 22;
   write(`Comprobante de venta N.º ${formatSaleNumber(sale.number)}`, LEFT, bold, 12);
   y -= 24;

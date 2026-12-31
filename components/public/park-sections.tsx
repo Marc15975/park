@@ -20,7 +20,7 @@ export async function ParkFigures() {
       ].map(([label, value]) => (
         <div key={label} className="flex flex-col-reverse px-2">
           <dt className="text-xs font-light text-[#555] sm:text-sm">{label}</dt>
-          <dd className={`${serif} text-2xl text-[#2f7d3b] sm:text-4xl`}>{value}</dd>
+          <dd className={`${serif} text-2xl text-[#6d3a8c] sm:text-4xl`}>{value}</dd>
         </div>
       ))}
     </dl>
