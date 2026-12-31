@@ -4,6 +4,10 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { CategoryForm } from "@/app/(dashboard)/dashboard/admin/categories/category-form";
 import { ServiceForm } from "@/app/(dashboard)/dashboard/admin/services/service-form";
+import { StaffForm } from "@/app/(dashboard)/dashboard/admin/users/staff-form";
+import { CustomerForm } from "@/app/(dashboard)/dashboard/cashier/customers/customer-form";
+import { PasswordForm } from "@/app/(dashboard)/dashboard/profile/password-form";
+import { ProfileForm } from "@/app/(dashboard)/dashboard/profile/profile-form";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useModalStore, type Modal } from "@/lib/stores/modal-store";
 
@@ -20,6 +24,20 @@ function renderModal(modal: Modal) {
         title: modal.service ? "Editar servicio" : "Nuevo servicio",
         body: <ServiceForm service={modal.service} categories={modal.categories} />,
       };
+    case "staff-form":
+      return {
+        title: modal.user ? "Editar usuario" : "Nuevo usuario",
+        body: <StaffForm user={modal.user} isSelf={modal.isSelf} />,
+      };
+    case "customer-form":
+      return {
+        title: modal.user ? "Editar cliente" : "Nuevo cliente",
+        body: <CustomerForm user={modal.user} canSetPassword={modal.canSetPassword} />,
+      };
+    case "profile-form":
+      return { title: "Editar perfil", body: <ProfileForm person={modal.person} /> };
+    case "password-form":
+      return { title: "Cambiar contraseña", body: <PasswordForm /> };
   }
 }
 

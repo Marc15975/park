@@ -18,8 +18,12 @@ export default async function AdminPage() {
             Servicios
           </Link>
         </li>
+        <li>
+          <Link href="/dashboard/admin/users" className={buttonVariants({ variant: "outline" })}>
+            Usuarios
+          </Link>
+        </li>
       </ul>
-      <p className="mt-4 text-sm">Los usuarios llegarán en la próxima fase.</p>
     </>
   );
 }

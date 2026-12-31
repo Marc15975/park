@@ -1,3 +1,6 @@
+"use client";
+
+import { useId } from "react";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
@@ -8,17 +11,19 @@ type Props = React.ComponentProps<typeof Input> & {
 };
 
 export function FormField({ label, name, errors, ...props }: Props) {
+  // Next conserva ocultas las páginas anteriores: un `id` fijo se repetiría.
+  const id = useId();
   return (
     <Field data-invalid={errors ? true : undefined}>
-      <FieldLabel htmlFor={name}>{label}</FieldLabel>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Input
-        id={name}
+        id={id}
         name={name}
         aria-invalid={errors ? true : undefined}
-        aria-describedby={errors ? `${name}-error` : undefined}
+        aria-describedby={errors ? `${id}-error` : undefined}
         {...props}
       />
-      {errors && <FieldError id={`${name}-error`}>{errors[0]}</FieldError>}
+      {errors && <FieldError id={`${id}-error`}>{errors[0]}</FieldError>}
     </Field>
   );
 }

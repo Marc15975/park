@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ActiveButton } from "@/components/active-button";
 import { DeleteButton } from "@/components/delete-button";
 import { ModalButton } from "@/components/modals/modal-button";
 import { Badge } from "@/components/ui/badge";
@@ -13,8 +14,7 @@ import {
 } from "@/components/ui/table";
 import { listCategories } from "@/lib/data/categories";
 import { listServices } from "@/lib/data/services";
-import { deleteService } from "./actions";
-import { ActiveButton } from "./active-button";
+import { deleteService, setServiceActive } from "./actions";
 
 export default async function ServicesPage() {
   const [services, allCategories] = await Promise.all([listServices(), listCategories()]);
@@ -77,7 +77,11 @@ export default async function ServicesPage() {
                     <ModalButton variant="outline" size="sm" modal={{ type: "service-form", service, categories }}>
                       Editar
                     </ModalButton>
-                    <ActiveButton id={service.id} active={service.active} />
+                    <ActiveButton
+                      active={service.active}
+                      action={setServiceActive.bind(null, service.id, !service.active)}
+                      labels={["Retirar", "Activar"]}
+                    />
                     <DeleteButton
                       title={`¿Borrar el servicio «${service.name}»?`}
                       action={deleteService.bind(null, service.id)}

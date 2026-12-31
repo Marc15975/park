@@ -85,6 +85,10 @@ Responde en español. Los textos de la interfaz también van en español.
 
 - `/register` siempre crea un Cliente. Nunca aceptes el rol desde una petición pública ni de un cajero.
 - Un cliente solo puede ver sus propios datos.
+- Los usuarios no se borran, se desactivan: las ventas conservan su historial.
+- El cajero solo gestiona clientes. No asigna roles ni contraseñas, ni cambia el correo de una cuenta con acceso.
+- Un Admin no puede quitarse su rol ni desactivarse.
+- Al cambiar la contraseña o el rol, o al desactivar, se cierran las sesiones de ese usuario.
 
 ## Ventas
 

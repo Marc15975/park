@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import type { Person } from "@/components/person-fields";
 
 /** Cada modal de la aplicación: su tipo y los datos que necesita para abrirse. */
 export type CategoryModal = {
@@ -19,7 +20,27 @@ export type ServiceModal = {
   categories: { id: number; name: string }[];
 };
 
-export type Modal = CategoryModal | ServiceModal;
+type UserData = Person & { id: number; email: string | null };
+
+export type StaffModal = {
+  type: "staff-form";
+  user?: UserData & { role: string };
+  isSelf: boolean;
+};
+
+export type CustomerModal = {
+  type: "customer-form";
+  user?: UserData;
+  canSetPassword: boolean;
+};
+
+export type Modal =
+  | CategoryModal
+  | ServiceModal
+  | StaffModal
+  | CustomerModal
+  | { type: "profile-form"; person: Person }
+  | { type: "password-form" };
 
 type ModalStore = {
   modal: Modal | null;

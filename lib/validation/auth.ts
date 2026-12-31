@@ -1,16 +1,16 @@
 import { z } from "zod";
 
-const email = z
+export const email = z
   .string()
   .trim()
   .toLowerCase()
   .pipe(z.email("Escribe un correo válido").max(254, "El correo es demasiado largo"));
 
-const personName = (label: string) =>
+export const personName = (label: string) =>
   z
     .string()
     .trim()
-    .min(1, `Escribe tu ${label}`)
+    .min(1, `Escribe el ${label}`)
     .max(30, "Máximo 30 caracteres")
     .regex(/^[\p{L}\p{M}\s-]+$/u, "Solo letras, espacios y guiones");
 

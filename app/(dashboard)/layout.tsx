@@ -40,9 +40,9 @@ async function Menu() {
         ))}
       </nav>
       <form action={logout} className="ml-auto flex items-center gap-3 text-sm">
-        <span>
+        <Link href="/dashboard/profile" className={buttonVariants({ variant: "ghost", size: "sm" })}>
           {user.firstName} · {ROLE_LABELS[user.role]}
-        </span>
+        </Link>
         <Button type="submit" variant="outline" size="sm">
           Salir
         </Button>

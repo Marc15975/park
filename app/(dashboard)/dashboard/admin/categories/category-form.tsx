@@ -1,21 +1,14 @@
 "use client";
 
-import { useActionState } from "react";
 import { FormField } from "@/components/form-field";
-import { Button } from "@/components/ui/button";
+import { FormActions } from "@/components/modals/form-actions";
+import { useModalAction } from "@/components/modals/use-modal-action";
 import { FieldError, FieldGroup } from "@/components/ui/field";
-import { useModalStore, type CategoryModal } from "@/lib/stores/modal-store";
-import type { FormState } from "@/lib/validation/form-state";
+import type { CategoryModal } from "@/lib/stores/modal-store";
 import { saveCategory } from "./actions";
 
 export function CategoryForm({ category }: { category: CategoryModal["category"] }) {
-  const closeModal = useModalStore((store) => store.closeModal);
-  const [state, action, pending] = useActionState(async (previous: FormState, form: FormData) => {
-    const { version } = useModalStore.getState();
-    const result = await saveCategory(category?.id ?? null, previous, form);
-    if (result.ok) closeModal(version);
-    return result;
-  }, {});
+  const [state, action, pending] = useModalAction(saveCategory.bind(null, category?.id ?? null));
 
   return (
     <form action={action}>
@@ -36,14 +29,7 @@ export function CategoryForm({ category }: { category: CategoryModal["category"]
           defaultValue={state.values?.description ?? category?.description ?? ""}
           errors={state.errors?.description}
         />
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="outline" onClick={() => closeModal()}>
-            Cancelar
-          </Button>
-          <Button type="submit" disabled={pending}>
-            {pending ? "Guardando…" : "Guardar"}
-          </Button>
-        </div>
+        <FormActions pending={pending} />
       </FieldGroup>
     </form>
   );

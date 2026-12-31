@@ -1,25 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { FormField } from "@/components/form-field";
-import { Button } from "@/components/ui/button";
+import { FormActions } from "@/components/modals/form-actions";
+import { useModalAction } from "@/components/modals/use-modal-action";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
-import { useModalStore, type ServiceModal } from "@/lib/stores/modal-store";
-import type { FormState } from "@/lib/validation/form-state";
+import type { ServiceModal } from "@/lib/stores/modal-store";
 import { MAX_IMAGE_BYTES } from "@/lib/validation/image";
 import { saveService } from "./actions";
 
 export function ServiceForm({ service, categories }: Omit<ServiceModal, "type">) {
-  const closeModal = useModalStore((store) => store.closeModal);
   const [imageError, setImageError] = useState<string>();
-  const [state, action, pending] = useActionState(async (previous: FormState, form: FormData) => {
-    const { version } = useModalStore.getState();
-    const result = await saveService(service?.id ?? null, previous, form);
-    if (result.ok) closeModal(version);
-    return result;
-  }, {});
+  const [state, action, pending] = useModalAction(saveService.bind(null, service?.id ?? null));
 
   const value = (field: "name" | "description" | "price") =>
     state.values?.[field] ?? service?.[field] ?? "";
@@ -83,14 +77,7 @@ export function ServiceForm({ service, categories }: Omit<ServiceModal, "type">)
           )}
         </Field>
 
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="outline" onClick={() => closeModal()}>
-            Cancelar
-          </Button>
-          <Button type="submit" disabled={pending}>
-            {pending ? "Guardando…" : "Guardar"}
-          </Button>
-        </div>
+        <FormActions pending={pending} />
       </FieldGroup>
     </form>
   );
