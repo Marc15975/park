@@ -1,8 +1,11 @@
 // Datos ficticios. Se puede ejecutar varias veces sin duplicar.
-// Los usuarios no tienen contraseña: se pone con `pnpm user:password`.
+// Las cuentas de demostración quedan con la contraseña de `lib/demo.ts`. Volver a
+// ejecutarlo las restaura, aunque alguien las haya cambiado o desactivado.
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Prisma, PrismaClient, Role } from "../generated/prisma/client";
+import { hashPassword } from "../lib/auth/password";
+import { DEMO_PASSWORD } from "../lib/demo";
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) throw new Error("Falta la variable de entorno DATABASE_URL");
@@ -40,7 +43,9 @@ const sales: [string, number, number][][] = [
 
 async function main() {
   for (const user of users) {
-    await db.user.upsert({ where: { email: user.email }, update: {}, create: user });
+    const account = { ...user, active: true, passwordHash: await hashPassword(DEMO_PASSWORD) };
+    const { id } = await db.user.upsert({ where: { email: user.email }, update: account, create: account });
+    await db.session.deleteMany({ where: { userId: id } });
   }
 
   for (const { name, services } of catalog) {

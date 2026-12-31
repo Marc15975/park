@@ -10,7 +10,7 @@ Responde en español. Los textos de la interfaz también van en español.
 
 - `../parque` es el proyecto Laravel original: solo lectura, como referencia. No copies sus defectos; aquí se rehace por módulos.
 - No leas, muestres ni modifiques `.env`. Las variables nuevas se documentan en `.env.example` con valores ficticios.
-- No escribas credenciales en el código, las semillas ni las migraciones, ni pidas contraseñas.
+- No escribas credenciales en el código, las semillas ni las migraciones, ni pidas contraseñas. La única excepción son las cuentas de demostración de `lib/demo.ts`, públicas a propósito.
 - No uses Docker.
 - Antes de modificar archivos de configuración, dependencias o base de datos, muestra qué archivos vas a cambiar.
 
