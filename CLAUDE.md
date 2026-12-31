@@ -75,6 +75,7 @@ Trabaja una fase a la vez y no empieces la siguiente sin confirmación.
 - Trabaja directamente en `main` y haz push a `origin/main`. No crees ramas.
 - Los mensajes de commit siguen Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `style:`, `perf:`, `build:`, `ci:` o `chore:`, con la descripción en español.
 - Nunca subas `.env` ni credenciales, y no fuerces un push.
+- No te agregues como coautor: los commits no llevan `Co-Authored-By` ni ninguna mención a Claude o a la IA.
 
 ## Antes de dar algo por terminado
 
