@@ -28,6 +28,7 @@ Responde en español. Los textos de la interfaz también van en español.
 - En Next 16, Middleware se llama Proxy. Úsalo solo para redirecciones: sesión y rol se comprueban en cada acción, consulta y Route Handler.
 - Valida toda entrada en el servidor, y pasa a la base solo campos permitidos, nunca el formulario completo.
 - `cacheComponents` está activo: no guardes en caché compartida datos que dependan del usuario.
+- Cada página del panel que lea la sesión o la base lleva su propio `loading.tsx`. Sin él, la navegación no es instantánea y Next lo avisa en desarrollo.
 
 ## Nombres y estructura
 
