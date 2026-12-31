@@ -29,6 +29,22 @@ Responde en español. Los textos de la interfaz también van en español.
 - Valida toda entrada en el servidor, y pasa a la base solo campos permitidos, nunca el formulario completo.
 - `cacheComponents` está activo: no guardes en caché compartida datos que dependan del usuario.
 
+## Nombres y estructura
+
+- Carpetas, archivos y rutas URL van en inglés, en minúsculas y con guiones (`my-purchases`, `rate-limit.ts`).
+- Los textos que ve el usuario van en español, aunque la ruta esté en inglés.
+
+| Carpeta | Contenido |
+|---|---|
+| `app/(auth)/` | `/login` y `/register` |
+| `app/(dashboard)/dashboard/` | Panel con sesión: `admin/`, `cashier/`, `my-purchases/` |
+| `components/` | Componentes de interfaz compartidos |
+| `lib/auth/` | Contraseñas, sesiones, permisos e intentos de acceso |
+| `lib/validation/` | Esquemas de validación |
+| `prisma/` | Esquema, migraciones y datos de prueba |
+| `scripts/` | Comandos de mantenimiento |
+| `tests/` | Pruebas automáticas |
+
 ## Base de datos
 
 - Los cambios de esquema van siempre en una migración nueva. No edites una migración ya aplicada.

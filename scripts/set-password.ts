@@ -5,7 +5,7 @@ import { Writable } from "node:stream";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../generated/prisma/client";
 import { cifrarPassword } from "../lib/auth/password";
-import { password as esquemaPassword } from "../lib/validacion/auth";
+import { password as esquemaPassword } from "../lib/validation/auth";
 
 /** Pregunta sin mostrar lo que se escribe. */
 function preguntarOculto(pregunta: string) {

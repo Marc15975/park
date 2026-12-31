@@ -4,11 +4,11 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { Prisma } from "@/generated/prisma/client";
-import { limpiarIntentos, registrarIntento } from "@/lib/auth/intentos";
+import { limpiarIntentos, registrarIntento } from "@/lib/auth/rate-limit";
 import { cifrarPassword, verificarPassword } from "@/lib/auth/password";
 import { crearSesion } from "@/lib/auth/session";
 import { db } from "@/lib/db";
-import { esquemaLogin, esquemaRegistro } from "@/lib/validacion/auth";
+import { esquemaLogin, esquemaRegistro } from "@/lib/validation/auth";
 
 export type Estado = {
   mensaje?: string;
@@ -46,7 +46,7 @@ export async function iniciarSesion(_estado: Estado, form: FormData): Promise<Es
 
   await limpiarIntentos(clave);
   await crearSesion(usuario.id);
-  redirect("/panel");
+  redirect("/dashboard");
 }
 
 export async function registrar(_estado: Estado, form: FormData): Promise<Estado> {
@@ -79,5 +79,5 @@ export async function registrar(_estado: Estado, form: FormData): Promise<Estado
   }
 
   await crearSesion(usuarioId);
-  redirect("/panel");
+  redirect("/dashboard");
 }

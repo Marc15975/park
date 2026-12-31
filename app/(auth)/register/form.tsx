@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { Campo } from "@/components/campo";
+import { Campo } from "@/components/field";
 import { registrar, type Estado } from "../actions";
 
 export function FormularioRegistro() {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FormularioRegistro } from "./formulario";
+import { FormularioRegistro } from "./form";
 
 export const metadata: Metadata = { title: "Crear cuenta · Monte Mayor" };
 

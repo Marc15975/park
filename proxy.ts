@@ -8,4 +8,4 @@ export function proxy(request: NextRequest) {
   }
 }
 
-export const config = { matcher: ["/panel/:path*"] };
+export const config = { matcher: ["/dashboard/:path*"] };

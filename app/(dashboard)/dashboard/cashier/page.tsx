@@ -1,7 +1,7 @@
 import { exigirAcceso } from "@/lib/auth/dal";
 
 export default async function CajaPage() {
-  await exigirAcceso("/panel/caja");
+  await exigirAcceso("/dashboard/cashier");
   return (
     <>
       <h1 className="text-2xl font-semibold">Caja</h1>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FormularioLogin } from "./formulario";
+import { FormularioLogin } from "./form";
 
 export const metadata: Metadata = { title: "Iniciar sesión · Monte Mayor" };
 

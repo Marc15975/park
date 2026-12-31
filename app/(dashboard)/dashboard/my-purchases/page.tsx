@@ -1,7 +1,7 @@
 import { exigirAcceso } from "@/lib/auth/dal";
 
 export default async function MisComprasPage() {
-  await exigirAcceso("/panel/mis-compras");
+  await exigirAcceso("/dashboard/my-purchases");
   return (
     <>
       <h1 className="text-2xl font-semibold">Mis compras</h1>

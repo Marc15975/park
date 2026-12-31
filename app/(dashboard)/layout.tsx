@@ -8,7 +8,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
   return (
     <div className="flex flex-1 flex-col">
       <header className="flex flex-wrap items-center gap-4 border-b border-foreground/15 px-6 py-3">
-        <Link href="/panel" className="font-semibold">
+        <Link href="/dashboard" className="font-semibold">
           Monte Mayor
         </Link>
         <Suspense fallback={<span className="text-sm">Cargando…</span>}>

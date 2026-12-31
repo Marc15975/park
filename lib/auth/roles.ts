@@ -1,9 +1,9 @@
 import type { Role } from "../../generated/prisma/enums";
 
 export const SECCIONES = {
-  "/panel/mis-compras": { titulo: "Mis compras", roles: ["CLIENTE"] },
-  "/panel/caja": { titulo: "Caja", roles: ["CAJERO"] },
-  "/panel/admin": { titulo: "Administración", roles: [] },
+  "/dashboard/my-purchases": { titulo: "Mis compras", roles: ["CLIENTE"] },
+  "/dashboard/cashier": { titulo: "Caja", roles: ["CAJERO"] },
+  "/dashboard/admin": { titulo: "Administración", roles: [] },
 } as const satisfies Record<string, { titulo: string; roles: readonly Role[] }>;
 
 export type Seccion = keyof typeof SECCIONES;

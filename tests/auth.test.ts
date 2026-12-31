@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cifrarPassword, verificarPassword } from "../lib/auth/password";
 import { puedeAcceder, seccionesDe } from "../lib/auth/roles";
-import { esquemaLogin, esquemaRegistro } from "../lib/validacion/auth";
+import { esquemaLogin, esquemaRegistro } from "../lib/validation/auth";
 
 describe("contraseñas", () => {
   it("verifica la correcta y rechaza otra", async () => {
@@ -22,15 +22,15 @@ describe("contraseñas", () => {
 
 describe("permisos", () => {
   it("cada rol ve solo lo suyo y el admin ve todo", () => {
-    expect(seccionesDe("CLIENTE")).toEqual(["/panel/mis-compras"]);
-    expect(seccionesDe("CAJERO")).toEqual(["/panel/caja"]);
+    expect(seccionesDe("CLIENTE")).toEqual(["/dashboard/my-purchases"]);
+    expect(seccionesDe("CAJERO")).toEqual(["/dashboard/cashier"]);
     expect(seccionesDe("ADMIN")).toHaveLength(3);
   });
 
   it("rechaza accesos ajenos", () => {
-    expect(puedeAcceder("CLIENTE", "/panel/caja")).toBe(false);
-    expect(puedeAcceder("CLIENTE", "/panel/admin")).toBe(false);
-    expect(puedeAcceder("CAJERO", "/panel/admin")).toBe(false);
+    expect(puedeAcceder("CLIENTE", "/dashboard/cashier")).toBe(false);
+    expect(puedeAcceder("CLIENTE", "/dashboard/admin")).toBe(false);
+    expect(puedeAcceder("CAJERO", "/dashboard/admin")).toBe(false);
   });
 });
 
