@@ -39,7 +39,7 @@ Responde en español. Los textos de la interfaz también van en español.
 | Carpeta | Contenido |
 |---|---|
 | `app/(auth)/` | `/login` y `/register` |
-| `app/(public)/` | Portada y `/catalog`, sin sesión. Su diseño sigue al sistema anterior |
+| `app/(public)/` | Portada y `/catalog`, sin sesión. Su diseño parte del sistema anterior y lo mejora. No inventes datos del parque (horarios, dirección, opiniones) |
 | `app/(dashboard)/dashboard/` | Panel con sesión: `admin/`, `cashier/`, `my-purchases/`, `profile/`, `receipts/` |
 | `components/` | Componentes de interfaz compartidos |
 | `hooks/` | Hooks de React compartidos |
