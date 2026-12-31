@@ -1,0 +1,114 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CLIENTE
+  CAJERO
+  ADMIN
+}
+
+model User {
+  id              Int       @id @default(autoincrement())
+  nombre          String
+  apellido        String?
+  email           String?   @unique
+  passwordHash    String?
+  ci              String?
+  celular         String?
+  fechaNacimiento DateTime? @db.Date
+  rol             Role      @default(CLIENTE)
+  activo          Boolean   @default(true)
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
+
+  compras Sale[]  @relation("cliente")
+  ventas  Sale[]  @relation("cajero")
+  turnos  Shift[]
+
+  @@index([ci])
+}
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  nombre      String   @unique
+  descripcion String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  servicios Service[]
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  nombre      String   @unique
+  descripcion String?
+  precio      Decimal  @db.Decimal(10, 2)
+  imagen      String?
+  activo      Boolean  @default(true)
+  categoriaId Int
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  categoria Category   @relation(fields: [categoriaId], references: [id], onDelete: Restrict)
+  detalles  SaleItem[]
+  turnos    Shift[]
+
+  @@index([categoriaId])
+}
+
+model Sale {
+  numero        Int      @id @default(autoincrement())
+  fecha         DateTime @default(now()) @db.Timestamptz(3)
+  cajeroId      Int
+  clienteId     Int
+  clienteNombre String
+  clienteCi     String?
+  total         Decimal  @db.Decimal(12, 2)
+
+  cajero   User       @relation("cajero", fields: [cajeroId], references: [id], onDelete: Restrict)
+  cliente  User       @relation("cliente", fields: [clienteId], references: [id], onDelete: Restrict)
+  detalles SaleItem[]
+
+  @@index([cajeroId])
+  @@index([clienteId])
+  @@index([fecha])
+}
+
+model SaleItem {
+  id             Int     @id @default(autoincrement())
+  ventaNumero    Int
+  servicioId     Int
+  servicioNombre String
+  precioUnitario Decimal @db.Decimal(10, 2)
+  cantidad       Int
+  descuento      Decimal @default(0) @db.Decimal(5, 2)
+  subtotal       Decimal @db.Decimal(12, 2)
+
+  venta    Sale    @relation(fields: [ventaNumero], references: [numero], onDelete: Cascade)
+  servicio Service @relation(fields: [servicioId], references: [id], onDelete: Restrict)
+
+  @@index([ventaNumero])
+  @@index([servicioId])
+}
+
+model Shift {
+  id          Int      @id @default(autoincrement())
+  usuarioId   Int
+  servicioId  Int
+  fechaInicio DateTime @db.Date
+  fechaFin    DateTime @db.Date
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  usuario  User    @relation(fields: [usuarioId], references: [id], onDelete: Restrict)
+  servicio Service @relation(fields: [servicioId], references: [id], onDelete: Restrict)
+
+  @@index([usuarioId])
+  @@index([servicioId])
+}

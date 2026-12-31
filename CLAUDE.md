@@ -1,0 +1,77 @@
+@AGENTS.md
+
+# Park
+
+Sistema de venta de entradas y servicios de un parque de atracciones ("Monte Mayor"). Es un proyecto de portafolio que rehace en Next.js un sistema Laravel. No hay datos reales y las ventas son de prueba.
+
+Responde en español. Los textos de la interfaz también van en español.
+
+## Límites
+
+- `../parque` es el proyecto Laravel original: solo lectura, como referencia. No copies sus defectos; aquí se rehace por módulos.
+- No leas, muestres ni modifiques `.env`. Las variables nuevas se documentan en `.env.example` con valores ficticios.
+- No escribas credenciales en el código, las semillas ni las migraciones, ni pidas contraseñas.
+- No uses Docker.
+- Antes de modificar archivos de configuración, dependencias o base de datos, muestra qué archivos vas a cambiar.
+
+## Tecnología
+
+- Next.js 16 (App Router), React 19, TypeScript estricto, Tailwind 4 y pnpm.
+- PostgreSQL 18 instalado en Windows, en `localhost:5432`. Nada de MySQL.
+- Prisma 7 con `@prisma/adapter-pg`. No subas a Prisma 8 mientras `@prisma/client` y el adaptador no tengan versión 8 estable.
+- La conexión se lee solo de `DATABASE_URL`. Pasar a Neon y Vercel debe requerir únicamente cambiar variables de entorno.
+- El repositorio está en WSL (Ubuntu-26.04). Los comandos que deba ejecutar el usuario se dan para PowerShell.
+
+## Código
+
+- Lecturas en Server Components, escrituras en Server Actions, y Route Handlers para PDF y exportaciones.
+- En Next 16, Middleware se llama Proxy. Úsalo solo para redirecciones: sesión y rol se comprueban en cada acción, consulta y Route Handler.
+- Valida toda entrada en el servidor, y pasa a la base solo campos permitidos, nunca el formulario completo.
+- `cacheComponents` está activo: no guardes en caché compartida datos que dependan del usuario.
+
+## Base de datos
+
+- Los cambios de esquema van siempre en una migración nueva. No edites una migración ya aplicada.
+- No reinicies ni borres la base sin permiso explícito.
+- Los importes son `Decimal`, nunca `Float` ni enteros redondeados.
+
+## Roles
+
+| Rol | Alta | Acceso |
+|---|---|---|
+| Cliente | Se registra en `/register` o lo crea un cajero | Catálogo, sus compras y comprobantes, y su perfil |
+| Cajero | Lo crea un Admin | Registrar ventas y clientes |
+| Admin | Lo crea otro Admin | Todo |
+
+- `/register` siempre crea un Cliente. Nunca aceptes el rol desde una petición pública ni de un cajero.
+- Un cliente solo puede ver sus propios datos.
+
+## Ventas
+
+- Subtotal = cantidad × precio unitario × (1 − descuento / 100). El total es la suma de los subtotales.
+- El servidor toma el precio de la base y calcula los totales. No confíes en importes enviados por el navegador.
+- Cantidad: entero de 1 o más. Descuento: entre 0 y 100.
+- Copia el precio al detalle para conservar el histórico.
+- Guarda la venta y sus detalles en una sola transacción. La numeración la asigna la base.
+- El documento se llama "comprobante de venta", no factura fiscal. No uses NIT, autorización ni código de control que parezcan reales.
+- Las fechas de negocio usan la zona `America/La_Paz`.
+
+## Orden de trabajo
+
+1. Base de datos
+2. Acceso y permisos
+3. Categorías (los roles son un `enum` fijo, sin pantalla)
+4. Servicios
+5. Usuarios y clientes
+6. Ventas y comprobante
+7. Operadores
+8. Reportes y portada
+9. Compra en línea con pago simulado
+
+Trabaja una fase a la vez y no empieces la siguiente sin confirmación.
+
+## Antes de dar algo por terminado
+
+- Ejecuta `pnpm lint` y `pnpm build`, además de las pruebas del módulo.
+- Prueba los permisos con cada rol, incluidos los accesos que deben rechazarse.
+- Si algo falla o no se pudo comprobar, dilo.
