@@ -1,6 +1,8 @@
 import { getT } from "@/lib/i18n/server";
 import Link from "next/link";
 import { FerrisWheel } from "lucide-react";
+import { Suspense } from "react";
+import { getCurrentUser } from "@/lib/auth/dal";
 
 const COLUMNS = [
   {
@@ -11,14 +13,17 @@ const COLUMNS = [
       { href: "/#visit", label: "Arma tu visita" },
     ],
   },
-  {
-    title: "Tu cuenta",
-    links: [
-      { href: "/login", label: "Iniciar sesión" },
-      { href: "/register", label: "Crear cuenta" },
-      { href: "/dashboard/my-purchases", label: "Mis compras" },
-    ],
-  },
+] as const;
+
+const GUEST_LINKS = [
+  { href: "/login", label: "Iniciar sesión" },
+  { href: "/register", label: "Crear cuenta" },
+  { href: "/dashboard/my-purchases", label: "Mis compras" },
+] as const;
+
+const MEMBER_LINKS = [
+  { href: "/dashboard", label: "Mi panel" },
+  { href: "/dashboard/profile", label: "Mi perfil" },
 ] as const;
 
 // Iconos propios: la librería de iconos no incluye marcas.
@@ -29,6 +34,31 @@ const SOCIAL = [
   // El mismo enlace que tenía el sistema anterior.
   { label: "YouTube", href: "https://youtu.be/dQw4w9WgXcQ", path: "M22 12c0 2-.2 3.4-.4 4.3a2.6 2.6 0 0 1-1.8 1.8c-1.6.4-7.8.4-7.8.4s-6.2 0-7.8-.4a2.6 2.6 0 0 1-1.8-1.8C2.2 15.400 2 14 2 12s.2-3.4.4-4.3a2.6 2.6 0 0 1 1.8-1.8c1.600-.4 7.8-.4 7.8-.4s6.200 0 7.8.4a2.6 2.6 0 0 1 1.800 1.8c.2.9.4 2.3.4 4.3ZM10 15.200 15.200 12 10 8.800v6.4Z" },
 ];
+
+type Column = (typeof COLUMNS)[number]["title"] | "Tu cuenta";
+type FooterLink = (typeof COLUMNS)[number]["links"][number] | (typeof GUEST_LINKS)[number] | (typeof MEMBER_LINKS)[number];
+
+async function FooterColumn({ title, links }: { title: Column; links: readonly FooterLink[] }) {
+  const t = await getT();
+  return (
+    <nav aria-label={t(title)}>
+      <h2 className="font-heading font-semibold">{t(title)}</h2>
+      <ul className="mt-4 space-y-3 text-sm font-light text-white/70">
+        {links.map(({ href, label }) => (
+          <li key={href}>
+            <Link href={href} className="transition-colors hover:text-[#c79be8]">
+              {t(label)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+async function AccountColumn() {
+  return <FooterColumn title="Tu cuenta" links={(await getCurrentUser()) ? MEMBER_LINKS : GUEST_LINKS} />;
+}
 
 async function currentYear() {
   "use cache";
@@ -65,20 +95,12 @@ export async function PublicFooter() {
             ))}
           </ul>
         </div>
-        {COLUMNS.map(({ title, links }) => (
-          <nav key={title} aria-label={t(title)}>
-            <h2 className="font-heading font-semibold">{t(title)}</h2>
-            <ul className="mt-4 space-y-3 text-sm font-light text-white/70">
-              {links.map(({ href, label }) => (
-                <li key={href}>
-                  <Link href={href} className="transition-colors hover:text-[#c79be8]">
-                    {t(label)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        {COLUMNS.map((column) => (
+          <FooterColumn key={column.title} {...column} />
         ))}
+        <Suspense fallback={<div />}>
+          <AccountColumn />
+        </Suspense>
       </div>
       <div className="mx-auto flex max-w-[1200px] flex-col gap-2 border-t border-white/10 pt-6 pb-20 text-xs font-light text-white/50 sm:flex-row sm:justify-between">
         <p>© {year} Monte Mayor. {t("Todos los derechos reservados.")}</p>

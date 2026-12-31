@@ -11,8 +11,17 @@ import { cn } from "@/lib/utils";
 const LINKS = [
   { href: "/", label: "Inicio" },
   { href: "/catalog", label: "Catálogo" },
-  { href: "/login", label: "Iniciar sesión" },
 ] as const;
+
+const GUEST_LINKS = [...LINKS, { href: "/login", label: "Iniciar sesión" }] as const;
+const MEMBER_LINKS = [...LINKS, { href: "/dashboard", label: "Mi panel" }] as const;
+
+type Props = {
+  /** Sin valor mientras no se sabe si hay sesión. */
+  signedIn?: boolean;
+  /** Server Action de cierre de sesión. */
+  logout?: () => Promise<void>;
+};
 
 function subscribe(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -20,7 +29,7 @@ function subscribe(onChange: () => void) {
 }
 
 /** Menú centrado, como el anterior: franja clara sobre la foto y oscuro al bajar. */
-export function PublicNavbar() {
+export function PublicNavbar({ signedIn, logout }: Props) {
   const t = useT();
   const pathname = useCleanPathname();
   const scrolled = useSyncExternalStore(
@@ -29,6 +38,8 @@ export function PublicNavbar() {
     () => false,
   );
   const solid = scrolled || pathname !== "/";
+  const links = signedIn === undefined ? LINKS : signedIn ? MEMBER_LINKS : GUEST_LINKS;
+  const button = "rounded-sm bg-[#6d3a8c] px-4 py-2.5 transition-colors hover:bg-[#8b52ad]";
 
   return (
     <>
@@ -43,9 +54,9 @@ export function PublicNavbar() {
             <FerrisWheel className="size-8 text-[#c79be8]" />
             Monte Mayor
           </Link>
-        <MobileMenu links={LINKS} />
+        <MobileMenu links={links} signedIn={signedIn} logout={logout} />
         <nav className="flex items-center gap-x-8 text-[15px] leading-[18px] font-medium max-md:hidden">
-          {LINKS.map(({ href, label }) => (
+          {links.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
@@ -55,9 +66,18 @@ export function PublicNavbar() {
               {t(label)}
             </Link>
           ))}
-          <Link href="/register" className="rounded-sm bg-[#6d3a8c] px-4 py-2.5 transition-colors hover:bg-[#8b52ad]">
-            {t("Crear cuenta")}
-          </Link>
+          {signedIn === false && (
+            <Link href="/register" className={button}>
+              {t("Crear cuenta")}
+            </Link>
+          )}
+          {signedIn && (
+            <form action={logout}>
+              <button type="submit" className={button}>
+                {t("Cerrar sesión")}
+              </button>
+            </form>
+          )}
           <LanguageSwitcher />
         </nav>
         </div>

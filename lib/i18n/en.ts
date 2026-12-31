@@ -60,6 +60,7 @@ export const en = {
   "Mi perfil": "My profile",
   "Ver sitio público": "View public site",
   "Cerrar sesión": "Sign out",
+  "Mi panel": "My dashboard",
   "Menú de tu cuenta": "Your account menu",
   "cliente": "customer",
   "cajero": "cashier",

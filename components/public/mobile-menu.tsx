@@ -2,6 +2,7 @@
 
 import { Menu } from "lucide-react";
 import Link from "next/link";
+import { startTransition } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,9 +19,16 @@ import { LOCALES, toLocale } from "@/lib/i18n/config";
 import type { TextKey } from "@/lib/i18n/translate";
 
 const NAMES = { es: "Español", en: "English" };
+const ACTION = "mt-1 justify-center bg-primary px-2 py-2.5 font-medium text-primary-foreground";
 
 /** En pantallas pequeñas, las opciones del menú público van en un desplegable. */
-export function MobileMenu({ links }: { links: readonly { href: string; label: TextKey }[] }) {
+type Props = {
+  links: readonly { href: string; label: TextKey }[];
+  signedIn?: boolean;
+  logout?: () => Promise<void>;
+};
+
+export function MobileMenu({ links, signedIn, logout }: Props) {
   const t = useT();
   const pathname = useCleanPathname();
   const locale = useLocale();
@@ -45,12 +53,16 @@ export function MobileMenu({ links }: { links: readonly { href: string; label: T
             {t(label)}
           </DropdownMenuItem>
         ))}
-        <DropdownMenuItem
-          render={<Link href="/register" />}
-          className="mt-1 justify-center bg-primary px-2 py-2.5 font-medium text-primary-foreground"
-        >
-          {t("Crear cuenta")}
-        </DropdownMenuItem>
+        {signedIn === false && (
+          <DropdownMenuItem render={<Link href="/register" />} className={ACTION}>
+            {t("Crear cuenta")}
+          </DropdownMenuItem>
+        )}
+        {signedIn && logout && (
+          <DropdownMenuItem onClick={() => startTransition(logout)} className={ACTION}>
+            {t("Cerrar sesión")}
+          </DropdownMenuItem>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuLabel>Idioma / Language</DropdownMenuLabel>
