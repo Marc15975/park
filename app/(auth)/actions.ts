@@ -9,12 +9,7 @@ import { clearAttempts, registerAttempt } from "@/lib/auth/rate-limit";
 import { createSession } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { loginSchema, registerSchema } from "@/lib/validation/auth";
-
-export type FormState = {
-  message?: string;
-  errors?: Record<string, string[] | undefined>;
-  values?: Record<string, string>;
-};
+import type { FormState } from "@/lib/validation/form-state";
 
 const text = (form: FormData, field: string) => String(form.get(field) ?? "");
 

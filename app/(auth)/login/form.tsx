@@ -2,7 +2,8 @@
 
 import { useActionState } from "react";
 import { Field } from "@/components/field";
-import { login, type FormState } from "../actions";
+import type { FormState } from "@/lib/validation/form-state";
+import { login } from "../actions";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(login, {} as FormState);

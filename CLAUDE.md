@@ -42,6 +42,7 @@ Responde en español. Los textos de la interfaz también van en español.
 | `app/(dashboard)/dashboard/` | Panel con sesión: `admin/`, `cashier/`, `my-purchases/` |
 | `components/` | Componentes de interfaz compartidos |
 | `lib/auth/` | Contraseñas, sesiones, permisos e intentos de acceso |
+| `lib/data/` | Consultas a la base; cada una comprueba el permiso |
 | `lib/validation/` | Esquemas de validación |
 | `prisma/` | Esquema, migraciones y datos de prueba |
 | `scripts/` | Comandos de mantenimiento |

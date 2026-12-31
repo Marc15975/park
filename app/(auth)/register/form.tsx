@@ -2,7 +2,8 @@
 
 import { useActionState } from "react";
 import { Field } from "@/components/field";
-import { register, type FormState } from "../actions";
+import type { FormState } from "@/lib/validation/form-state";
+import { register } from "../actions";
 
 export function RegisterForm() {
   const [state, action, pending] = useActionState(register, {} as FormState);

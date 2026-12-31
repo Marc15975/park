@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireAccess } from "@/lib/auth/dal";
 
 export default async function AdminPage() {
@@ -5,7 +6,14 @@ export default async function AdminPage() {
   return (
     <>
       <h1 className="text-2xl font-semibold">Administración</h1>
-      <p className="mt-2">Aquí irán las categorías, los servicios y los usuarios.</p>
+      <ul className="mt-4 flex flex-col gap-2">
+        <li>
+          <Link href="/dashboard/admin/categories" className="underline">
+            Categorías
+          </Link>
+        </li>
+      </ul>
+      <p className="mt-4 text-sm">Los servicios y los usuarios llegarán en las próximas fases.</p>
     </>
   );
 }
