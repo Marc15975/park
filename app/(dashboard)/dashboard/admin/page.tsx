@@ -1,7 +1,7 @@
-import { exigirAcceso } from "@/lib/auth/dal";
+import { requireAccess } from "@/lib/auth/dal";
 
 export default async function AdminPage() {
-  await exigirAcceso("/dashboard/admin");
+  await requireAccess("/dashboard/admin");
   return (
     <>
       <h1 className="text-2xl font-semibold">Administración</h1>

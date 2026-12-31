@@ -1,1 +1,1 @@
-export const COOKIE_SESION = "park_session";
+export const SESSION_COOKIE = "park_session";

@@ -1,19 +1,25 @@
 import type { Role } from "../../generated/prisma/enums";
 
-export const SECCIONES = {
-  "/dashboard/my-purchases": { titulo: "Mis compras", roles: ["CLIENTE"] },
-  "/dashboard/cashier": { titulo: "Caja", roles: ["CAJERO"] },
-  "/dashboard/admin": { titulo: "Administración", roles: [] },
-} as const satisfies Record<string, { titulo: string; roles: readonly Role[] }>;
+export const ROLE_LABELS: Record<Role, string> = {
+  CUSTOMER: "cliente",
+  CASHIER: "cajero",
+  ADMIN: "admin",
+};
 
-export type Seccion = keyof typeof SECCIONES;
+export const SECTIONS = {
+  "/dashboard/my-purchases": { title: "Mis compras", roles: ["CUSTOMER"] },
+  "/dashboard/cashier": { title: "Caja", roles: ["CASHIER"] },
+  "/dashboard/admin": { title: "Administración", roles: [] },
+} as const satisfies Record<string, { title: string; roles: readonly Role[] }>;
+
+export type Section = keyof typeof SECTIONS;
 
 /** El administrador puede entrar a todo. */
-export function puedeAcceder(rol: Role, seccion: Seccion) {
-  const permitidos: readonly Role[] = SECCIONES[seccion].roles;
-  return rol === "ADMIN" || permitidos.includes(rol);
+export function canAccess(role: Role, section: Section) {
+  const allowed: readonly Role[] = SECTIONS[section].roles;
+  return role === "ADMIN" || allowed.includes(role);
 }
 
-export function seccionesDe(rol: Role) {
-  return (Object.keys(SECCIONES) as Seccion[]).filter((s) => puedeAcceder(rol, s));
+export function sectionsFor(role: Role) {
+  return (Object.keys(SECTIONS) as Section[]).filter((section) => canAccess(role, section));
 }

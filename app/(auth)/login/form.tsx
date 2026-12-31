@@ -1,40 +1,40 @@
 "use client";
 
 import { useActionState } from "react";
-import { Campo } from "@/components/field";
-import { iniciarSesion, type Estado } from "../actions";
+import { Field } from "@/components/field";
+import { login, type FormState } from "../actions";
 
-export function FormularioLogin() {
-  const [estado, accion, enviando] = useActionState(iniciarSesion, {} as Estado);
+export function LoginForm() {
+  const [state, action, pending] = useActionState(login, {} as FormState);
   return (
-    <form action={accion} className="flex flex-col gap-4">
-      {estado.mensaje && (
+    <form action={action} className="flex flex-col gap-4">
+      {state.message && (
         <p role="alert" className="text-sm text-red-600">
-          {estado.mensaje}
+          {state.message}
         </p>
       )}
-      <Campo
-        etiqueta="Correo"
+      <Field
+        label="Correo"
         name="email"
         type="email"
         autoComplete="email"
         required
-        defaultValue={estado.valores?.email}
-        errores={estado.errores?.email}
+        defaultValue={state.values?.email}
+        errors={state.errors?.email}
       />
-      <Campo
-        etiqueta="Contraseña"
+      <Field
+        label="Contraseña"
         name="password"
         type="password"
         autoComplete="current-password"
         required
-        errores={estado.errores?.password}
+        errors={state.errors?.password}
       />
       <button
-        disabled={enviando}
+        disabled={pending}
         className="rounded-md bg-foreground px-4 py-2 text-background disabled:opacity-50"
       >
-        {enviando ? "Ingresando…" : "Ingresar"}
+        {pending ? "Ingresando…" : "Ingresar"}
       </button>
     </form>
   );

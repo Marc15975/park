@@ -1,9 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { cerrarSesionActual } from "@/lib/auth/session";
+import { destroyCurrentSession } from "@/lib/auth/session";
 
-export async function cerrarSesion() {
-  await cerrarSesionActual();
+export async function logout() {
+  await destroyCurrentSession();
   redirect("/login");
 }

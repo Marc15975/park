@@ -32,7 +32,8 @@ Responde en español. Los textos de la interfaz también van en español.
 ## Nombres y estructura
 
 - Carpetas, archivos y rutas URL van en inglés, en minúsculas y con guiones (`my-purchases`, `rate-limit.ts`).
-- Los textos que ve el usuario van en español, aunque la ruta esté en inglés.
+- El código también va en inglés: variables, funciones, tipos, componentes, modelos, columnas, valores de `enum` y comandos de `package.json`.
+- Los textos que ve el usuario y los comentarios van en español, aunque la ruta esté en inglés.
 
 | Carpeta | Contenido |
 |---|---|
@@ -55,9 +56,9 @@ Responde en español. Los textos de la interfaz también van en español.
 
 | Rol | Alta | Acceso |
 |---|---|---|
-| Cliente | Se registra en `/register` o lo crea un cajero | Catálogo, sus compras y comprobantes, y su perfil |
-| Cajero | Lo crea un Admin | Registrar ventas y clientes |
-| Admin | Lo crea otro Admin | Todo |
+| Cliente (`CUSTOMER`) | Se registra en `/register` o lo crea un cajero | Catálogo, sus compras y comprobantes, y su perfil |
+| Cajero (`CASHIER`) | Lo crea un Admin | Registrar ventas y clientes |
+| Admin (`ADMIN`) | Lo crea otro Admin | Todo |
 
 - `/register` siempre crea un Cliente. Nunca aceptes el rol desde una petición pública ni de un cajero.
 - Un cliente solo puede ver sus propios datos.

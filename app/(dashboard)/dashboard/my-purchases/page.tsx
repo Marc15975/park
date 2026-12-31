@@ -1,7 +1,7 @@
-import { exigirAcceso } from "@/lib/auth/dal";
+import { requireAccess } from "@/lib/auth/dal";
 
-export default async function MisComprasPage() {
-  await exigirAcceso("/dashboard/my-purchases");
+export default async function MyPurchasesPage() {
+  await requireAccess("/dashboard/my-purchases");
   return (
     <>
       <h1 className="text-2xl font-semibold">Mis compras</h1>

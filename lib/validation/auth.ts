@@ -6,34 +6,34 @@ const email = z
   .toLowerCase()
   .pipe(z.email("Escribe un correo válido").max(254, "El correo es demasiado largo"));
 
-const nombre = (campo: string) =>
+const personName = (label: string) =>
   z
     .string()
     .trim()
-    .min(1, `Escribe tu ${campo}`)
+    .min(1, `Escribe tu ${label}`)
     .max(30, "Máximo 30 caracteres")
     .regex(/^[\p{L}\p{M}\s-]+$/u, "Solo letras, espacios y guiones");
 
-export const password = z
+export const passwordSchema = z
   .string()
   .min(8, "Mínimo 8 caracteres")
   .max(128, "Máximo 128 caracteres");
 
-export const esquemaLogin = z.object({
+export const loginSchema = z.object({
   email,
   password: z.string().min(1, "Escribe tu contraseña").max(128, "Máximo 128 caracteres"),
 });
 
 // El rol no está en el esquema: z.object descarta cualquier campo extra.
-export const esquemaRegistro = z
+export const registerSchema = z
   .object({
-    nombre: nombre("nombre"),
-    apellido: nombre("apellido"),
+    firstName: personName("nombre"),
+    lastName: personName("apellido"),
     email,
-    password,
-    confirmacion: z.string(),
+    password: passwordSchema,
+    confirmation: z.string(),
   })
-  .refine((datos) => datos.password === datos.confirmacion, {
-    path: ["confirmacion"],
+  .refine((data) => data.password === data.confirmation, {
+    path: ["confirmation"],
     message: "Las contraseñas no coinciden",
   });

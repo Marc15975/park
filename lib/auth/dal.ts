@@ -1,20 +1,20 @@
 import "server-only";
 import { cache } from "react";
 import { notFound, redirect } from "next/navigation";
-import { puedeAcceder, type Seccion } from "./roles";
-import { leerUsuarioDeSesion } from "./session";
+import { canAccess, type Section } from "./roles";
+import { readSessionUser } from "./session";
 
-export const usuarioActual = cache(leerUsuarioDeSesion);
+export const getCurrentUser = cache(readSessionUser);
 
-export async function exigirUsuario() {
-  const usuario = await usuarioActual();
-  if (!usuario) redirect("/login");
-  return usuario;
+export async function requireUser() {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  return user;
 }
 
 /** Llamar en cada página, consulta y acción protegida, no solo en el layout. */
-export async function exigirAcceso(seccion: Seccion) {
-  const usuario = await exigirUsuario();
-  if (!puedeAcceder(usuario.rol, seccion)) notFound();
-  return usuario;
+export async function requireAccess(section: Section) {
+  const user = await requireUser();
+  if (!canAccess(user.role, section)) notFound();
+  return user;
 }

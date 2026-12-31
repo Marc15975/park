@@ -1,18 +1,18 @@
 import "server-only";
 import { db } from "@/lib/db";
 
-const MAXIMO = 5;
-const VENTANA_MS = 60 * 1000;
+const MAX_ATTEMPTS = 5;
+const WINDOW_MS = 60 * 1000;
 
 /** Registra el intento y devuelve false si ya hubo demasiados en el último minuto. */
-export async function registrarIntento(clave: string) {
-  const desde = new Date(Date.now() - VENTANA_MS);
-  await db.loginAttempt.deleteMany({ where: { createdAt: { lt: desde } } });
+export async function registerAttempt(key: string) {
+  const since = new Date(Date.now() - WINDOW_MS);
+  await db.loginAttempt.deleteMany({ where: { createdAt: { lt: since } } });
   // Primero se anota y después se cuenta: así las peticiones simultáneas no se cuelan.
-  await db.loginAttempt.create({ data: { clave } });
-  return (await db.loginAttempt.count({ where: { clave } })) <= MAXIMO;
+  await db.loginAttempt.create({ data: { key } });
+  return (await db.loginAttempt.count({ where: { key } })) <= MAX_ATTEMPTS;
 }
 
-export async function limpiarIntentos(clave: string) {
-  await db.loginAttempt.deleteMany({ where: { clave } });
+export async function clearAttempts(key: string) {
+  await db.loginAttempt.deleteMany({ where: { key } });
 }

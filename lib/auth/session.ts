@@ -3,45 +3,45 @@ import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { db } from "@/lib/db";
-import { COOKIE_SESION } from "./cookie";
+import { SESSION_COOKIE } from "./cookie";
 
-const DURACION_MS = 7 * 24 * 60 * 60 * 1000;
+const DURATION_MS = 7 * 24 * 60 * 60 * 1000;
 
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
 /** Solo desde una Server Action o un Route Handler (escribe cookies). */
-export async function crearSesion(usuarioId: number) {
-  await cerrarSesionActual();
+export async function createSession(userId: number) {
+  await destroyCurrentSession();
   const token = randomBytes(32).toString("base64url");
-  const expiraEn = new Date(Date.now() + DURACION_MS);
-  await db.session.create({ data: { id: hashToken(token), usuarioId, expiraEn } });
-  (await cookies()).set(COOKIE_SESION, token, {
+  const expiresAt = new Date(Date.now() + DURATION_MS);
+  await db.session.create({ data: { id: hashToken(token), userId, expiresAt } });
+  (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    expires: expiraEn,
+    expires: expiresAt,
   });
 }
 
 /** Solo desde una Server Action o un Route Handler (borra la cookie). */
-export async function cerrarSesionActual() {
-  const almacen = await cookies();
-  const token = almacen.get(COOKIE_SESION)?.value;
+export async function destroyCurrentSession() {
+  const store = await cookies();
+  const token = store.get(SESSION_COOKIE)?.value;
   if (!token) return;
   await db.session.deleteMany({ where: { id: hashToken(token) } });
-  almacen.delete(COOKIE_SESION);
+  store.delete(SESSION_COOKIE);
 }
 
 /** Usuario de la sesión vigente, o null. Se lee de la base en cada petición. */
-export async function leerUsuarioDeSesion() {
-  const token = (await cookies()).get(COOKIE_SESION)?.value;
+export async function readSessionUser() {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
   // La caducidad depende de la hora: se comprueba en la petición, no al prerenderizar.
   await connection();
-  const sesion = await db.session.findFirst({
-    where: { id: hashToken(token), expiraEn: { gt: new Date() }, usuario: { activo: true } },
-    select: { usuario: { select: { id: true, nombre: true, rol: true } } },
+  const session = await db.session.findFirst({
+    where: { id: hashToken(token), expiresAt: { gt: new Date() }, user: { active: true } },
+    select: { user: { select: { id: true, firstName: true, role: true } } },
   });
-  return sesion?.usuario ?? null;
+  return session?.user ?? null;
 }
