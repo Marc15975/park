@@ -20,7 +20,9 @@ export default async function DashboardPage() {
             >
               <Card className="h-full transition-colors hover:bg-muted/50">
                 <CardHeader>
-                  <Icon className="mb-2 size-6 text-muted-foreground" />
+                  <span className="mb-2 flex size-11 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                    <Icon className="size-5" />
+                  </span>
                   <CardTitle>{label}</CardTitle>
                   <CardDescription>{description}</CardDescription>
                 </CardHeader>

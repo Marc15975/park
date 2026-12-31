@@ -36,7 +36,7 @@ export function PublicNavbar() {
         )}
       >
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-4">
-          <Link href="/" className="flex items-center gap-2 font-(family-name:--font-serif-public) text-2xl font-bold">
+          <Link href="/" className="flex items-center gap-2 font-heading text-2xl font-bold">
             <FerrisWheel className="size-8 text-[#41a451]" />
             Monte Mayor
           </Link>

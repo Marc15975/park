@@ -9,7 +9,7 @@ import { fromCents, subtotalCents, sumCents } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 const MAX = 20;
-const serif = "font-(family-name:--font-serif-public) font-bold";
+const serif = "font-heading font-bold";
 
 type Category = {
   id: number;

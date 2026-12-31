@@ -5,7 +5,7 @@ import { ReceiptText, Ticket, UserPlus } from "lucide-react";
 import { Attractions, ParkFigures } from "@/components/public/park-sections";
 import { ABOUT_IMAGE, HERO_IMAGE } from "@/lib/home-images";
 
-const serif = "font-(family-name:--font-serif-public) font-bold";
+const serif = "font-heading font-bold";
 const button = "rounded-[5px] px-7 py-3.5 text-sm font-medium tracking-wide uppercase transition-colors";
 
 const STEPS = [

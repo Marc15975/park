@@ -21,8 +21,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader className="h-14 justify-center border-b">
-          <Link href="/dashboard" className="flex items-center gap-2 px-2 font-semibold">
-            <FerrisWheel className="size-5" />
+          <Link href="/dashboard" className="flex items-center gap-2 px-2 font-heading text-lg font-bold">
+            <FerrisWheel className="size-6 text-[#41a451]" />
             Monte Mayor
           </Link>
         </SidebarHeader>
@@ -33,7 +33,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </SidebarContent>
       </Sidebar>
       <SidebarInset className="min-w-0">
-        <header className="flex h-14 items-center gap-3 border-b px-4">
+        <header className="flex h-14 items-center gap-3 border-b bg-card px-4">
           <SidebarTrigger />
           <Suspense>
             <Account />

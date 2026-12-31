@@ -2,7 +2,7 @@ import { listCatalog } from "@/lib/data/catalog";
 import { toCents } from "@/lib/money";
 import { VisitPlanner } from "./visit-planner";
 
-const serif = "font-(family-name:--font-serif-public) font-bold";
+const serif = "font-heading font-bold";
 
 /** La tarjeta superpuesta de siempre, ahora con cifras reales del parque. */
 export async function ParkFigures() {

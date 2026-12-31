@@ -24,6 +24,7 @@ export function NavMenu({ role }: { role: Role }) {
       <SidebarMenuItem key={href}>
         <SidebarMenuButton
           isActive={active}
+          className="data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground"
           // En el móvil el menú es un panel: se cierra al elegir.
           render={
             <Link

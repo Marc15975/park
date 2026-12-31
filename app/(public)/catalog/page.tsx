@@ -6,7 +6,7 @@ import { listCatalog } from "@/lib/data/catalog";
 
 export const metadata: Metadata = { title: "Catálogo · Monte Mayor" };
 
-const serif = "font-(family-name:--font-serif-public) font-bold";
+const serif = "font-heading font-bold";
 
 export default function CatalogPage() {
   return (

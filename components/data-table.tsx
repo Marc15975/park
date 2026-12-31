@@ -23,7 +23,7 @@ export function DataTable({ columns, rows }: Props) {
   const view = paginate(rows, query, page, PAGE_SIZE);
 
   return (
-    <div className="mt-6 rounded-xl border p-3">
+    <div className="mt-6 rounded-xl border bg-card p-3 shadow-sm">
       <Input
         type="search"
         aria-label="Buscar en la tabla"
