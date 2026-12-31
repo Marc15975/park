@@ -70,6 +70,12 @@ Responde en español. Los textos de la interfaz también van en español.
 
 Trabaja una fase a la vez y no empieces la siguiente sin confirmación.
 
+## Git
+
+- Trabaja directamente en `main` y haz push a `origin/main`. No crees ramas.
+- Los mensajes de commit siguen Conventional Commits: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `style:`, `perf:`, `build:`, `ci:` o `chore:`, con la descripción en español.
+- Nunca subas `.env` ni credenciales, y no fuerces un push.
+
 ## Antes de dar algo por terminado
 
 - Ejecuta `pnpm lint` y `pnpm build`, además de las pruebas del módulo.
