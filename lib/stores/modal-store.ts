@@ -40,7 +40,23 @@ export type SaleModal = {
   services: { id: number; name: string; price: string }[];
 };
 
+export type ShiftModal = {
+  type: "shift-form";
+  shift?: {
+    id: number;
+    userId: number;
+    userName: string;
+    serviceId: number;
+    serviceName: string;
+    startDate: string;
+    endDate: string;
+  };
+  staff: { id: number; name: string }[];
+  services: { id: number; name: string }[];
+};
+
 export type Modal =
+  | ShiftModal
   | SaleModal
   | CategoryModal
   | ServiceModal

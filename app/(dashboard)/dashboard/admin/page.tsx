@@ -23,6 +23,11 @@ export default async function AdminPage() {
             Usuarios
           </Link>
         </li>
+        <li>
+          <Link href="/dashboard/admin/operators" className={buttonVariants({ variant: "outline" })}>
+            Operadores
+          </Link>
+        </li>
       </ul>
     </>
   );

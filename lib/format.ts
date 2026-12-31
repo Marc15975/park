@@ -10,3 +10,11 @@ const dateTime = new Intl.DateTimeFormat("es-BO", {
 
 export const formatDateTime = (date: Date) => dateTime.format(date);
 export const formatSaleNumber = (number: number) => String(number).padStart(6, "0");
+
+const isoDay = new Intl.DateTimeFormat("en-CA", { timeZone: "America/La_Paz" });
+
+/** Fecha de hoy en La Paz como AAAA-MM-DD. */
+export const todayInLaPaz = (now = new Date()) => isoDay.format(now);
+
+/** AAAA-MM-DD a DD/MM/AAAA, sin pasar por zonas horarias. */
+export const formatDay = (day: string) => day.split("-").reverse().join("/");

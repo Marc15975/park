@@ -101,6 +101,11 @@ Responde en español. Los textos de la interfaz también van en español.
 - El documento se llama "comprobante de venta", no factura fiscal. No uses NIT, autorización ni código de control que parezcan reales.
 - Las fechas de negocio usan la zona `America/La_Paz`.
 
+## Operadores
+
+- Un turno asigna a una persona del personal activo (cajero o admin) a un servicio activo, de una fecha a otra, ambas incluidas y sin horas.
+- Una persona no puede tener dos turnos que se crucen. Solo el Admin los gestiona.
+
 ## Orden de trabajo
 
 1. Base de datos

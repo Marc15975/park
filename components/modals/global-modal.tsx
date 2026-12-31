@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { CategoryForm } from "@/app/(dashboard)/dashboard/admin/categories/category-form";
+import { ShiftForm } from "@/app/(dashboard)/dashboard/admin/operators/shift-form";
 import { ServiceForm } from "@/app/(dashboard)/dashboard/admin/services/service-form";
 import { StaffForm } from "@/app/(dashboard)/dashboard/admin/users/staff-form";
 import { SaleForm } from "@/app/(dashboard)/dashboard/cashier/sales/sale-form";
@@ -35,6 +36,11 @@ function renderModal(modal: Modal): { title: string; body: React.ReactNode; wide
       return {
         title: modal.user ? "Editar cliente" : "Nuevo cliente",
         body: <CustomerForm user={modal.user} canSetPassword={modal.canSetPassword} />,
+      };
+    case "shift-form":
+      return {
+        title: modal.shift ? "Editar turno" : "Nuevo turno",
+        body: <ShiftForm shift={modal.shift} staff={modal.staff} services={modal.services} />,
       };
     case "sale-form":
       return {
