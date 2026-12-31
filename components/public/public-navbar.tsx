@@ -54,7 +54,7 @@ export function PublicNavbar() {
               {label}
             </Link>
           ))}
-          <Link href="/register" className="rounded-[5px] bg-[#2f7d3b] px-4 py-2.5 transition-colors hover:bg-[#41a451]">
+          <Link href="/register" className="rounded-sm bg-[#2f7d3b] px-4 py-2.5 transition-colors hover:bg-[#41a451]">
             Crear cuenta
           </Link>
         </nav>
@@ -65,7 +65,7 @@ export function PublicNavbar() {
           type="button"
           aria-label="Volver arriba"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed right-10 bottom-10 z-20 flex [body:has([data-visit-total])_&]:hidden size-[60px] items-center justify-center rounded-[5px] bg-[#41a451] text-white transition-colors hover:bg-[#323232]"
+          className="fixed right-10 bottom-10 z-20 flex [body:has([data-visit-total])_&]:hidden size-[60px] items-center justify-center rounded-sm bg-[#41a451] text-white transition-colors hover:bg-[#323232]"
         >
           <ChevronUp className="size-6" />
         </button>

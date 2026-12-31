@@ -6,7 +6,7 @@ import { Attractions, ParkFigures } from "@/components/public/park-sections";
 import { ABOUT_IMAGE, HERO_IMAGE } from "@/lib/home-images";
 
 const serif = "font-heading font-bold";
-const button = "rounded-[5px] px-7 py-3.5 text-sm font-medium tracking-wide uppercase transition-colors";
+const button = "rounded-sm px-7 py-3.5 text-sm font-medium tracking-wide uppercase transition-colors";
 
 const STEPS = [
   { icon: UserPlus, title: "Crea tu cuenta", text: "Regístrate gratis con tu correo." },
@@ -39,7 +39,7 @@ export default function Home() {
       </section>
 
       <div className="relative z-10 mx-auto -mt-24 max-w-[1200px] px-4">
-        <div className="rounded-[7px] bg-white px-4 py-10 text-center shadow-[0_20px_40px_rgb(0_0_0/0.15)]">
+        <div className="rounded-md bg-white px-4 py-10 text-center shadow-[0_20px_40px_rgb(0_0_0/0.15)]">
           <h2 className={`${serif} text-4xl uppercase sm:text-6xl`}>Monte mayor</h2>
           <Suspense>
             <ParkFigures />
@@ -84,7 +84,7 @@ export default function Home() {
           width={483}
           height={327}
           unoptimized
-          className="h-auto w-full max-w-[483px] rounded-[7px] shadow-xl"
+          className="h-auto w-full max-w-[483px] rounded-md shadow-xl"
         />
         <div className="lg:max-w-[470px]">
           <h2 className={`${serif} text-3xl sm:text-[45px]`}>Sobre Nosotros</h2>

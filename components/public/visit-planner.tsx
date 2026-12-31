@@ -44,7 +44,7 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
             variant="ghost"
             aria-pressed={filter === category.id}
             onClick={() => setFilter(category.id)}
-            className="rounded-full bg-white px-5 text-[#151515] shadow-sm hover:bg-[#e7e7e7] hover:text-[#151515] aria-pressed:bg-[#323232] aria-pressed:text-white dark:hover:bg-[#e7e7e7]"
+            className="rounded-sm bg-white px-5 text-[#151515] shadow-sm hover:bg-[#e7e7e7] hover:text-[#151515] aria-pressed:bg-[#323232] aria-pressed:text-white dark:hover:bg-[#e7e7e7]"
           >
             {category.name}
           </Button>
@@ -58,7 +58,7 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
             <li
               key={service.id}
               className={cn(
-                "flex flex-col overflow-hidden rounded-[7px] bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl",
+                "flex flex-col overflow-hidden rounded-md bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl",
                 quantity > 0 && "ring-2 ring-[#41a451]",
               )}
             >
@@ -68,7 +68,7 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
                 ) : (
                   <FerrisWheel className="size-14 text-white/40" />
                 )}
-                <span className="absolute top-3 right-3 rounded-full bg-white px-3 py-1 text-sm font-semibold">
+                <span className="absolute top-3 right-3 rounded-sm bg-white px-3 py-1 text-sm font-semibold">
                   Bs {service.price}
                 </span>
               </div>
@@ -83,7 +83,7 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
                     aria-label={`Quitar ${service.name}`}
                     disabled={quantity === 0}
                     onClick={() => change(service.id, -1)}
-                    className="rounded-full bg-[#f0f0f0] text-[#151515]"
+                    className="rounded-sm bg-[#f0f0f0] text-[#151515]"
                   >
                     <Minus />
                   </Button>
@@ -96,7 +96,7 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
                     aria-label={`Agregar ${service.name}`}
                     disabled={quantity === MAX}
                     onClick={() => change(service.id, 1)}
-                    className="rounded-full bg-[#2f7d3b] text-white hover:bg-[#41a451]"
+                    className="rounded-sm bg-[#2f7d3b] text-white hover:bg-[#41a451]"
                   >
                     <Plus />
                   </Button>
@@ -109,7 +109,7 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
 
       {tickets > 0 && (
         // Se queda pegado abajo mientras se recorren las atracciones.
-        <div data-visit-total className="sticky bottom-4 z-10 mt-8 flex flex-wrap items-center justify-between gap-4 rounded-[7px] bg-[#323232] p-5 pr-6 text-white shadow-2xl">
+        <div data-visit-total className="sticky bottom-4 z-10 mt-8 flex flex-wrap items-center justify-between gap-4 rounded-md bg-[#323232] p-5 pr-6 text-white shadow-2xl">
           <div>
             <p className="text-sm font-light text-white/70">
               Tu visita: {tickets} {tickets === 1 ? "entrada" : "entradas"} ·{" "}
@@ -124,7 +124,7 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
             <button type="button" onClick={() => setQuantities({})} className="text-sm underline">
               Vaciar
             </button>
-            <Link href="/register" className="rounded-[5px] bg-[#2f7d3b] px-4 py-2.5 text-sm font-medium hover:bg-[#41a451]">
+            <Link href="/register" className="rounded-sm bg-[#2f7d3b] px-4 py-2.5 text-sm font-medium hover:bg-[#41a451]">
               Crear mi cuenta
             </Link>
           </div>
