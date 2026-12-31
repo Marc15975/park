@@ -13,8 +13,13 @@ export default async function AdminPage() {
             Categorías
           </Link>
         </li>
+        <li>
+          <Link href="/dashboard/admin/services" className={buttonVariants({ variant: "outline" })}>
+            Servicios
+          </Link>
+        </li>
       </ul>
-      <p className="mt-4 text-sm">Los servicios y los usuarios llegarán en las próximas fases.</p>
+      <p className="mt-4 text-sm">Los usuarios llegarán en la próxima fase.</p>
     </>
   );
 }

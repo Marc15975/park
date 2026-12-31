@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { CategoryForm } from "@/app/(dashboard)/dashboard/admin/categories/category-form";
+import { ServiceForm } from "@/app/(dashboard)/dashboard/admin/services/service-form";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useModalStore, type Modal } from "@/lib/stores/modal-store";
 
@@ -13,6 +14,11 @@ function renderModal(modal: Modal) {
       return {
         title: modal.category ? "Editar categoría" : "Nueva categoría",
         body: <CategoryForm category={modal.category} />,
+      };
+    case "service-form":
+      return {
+        title: modal.service ? "Editar servicio" : "Nuevo servicio",
+        body: <ServiceForm service={modal.service} categories={modal.categories} />,
       };
   }
 }
@@ -28,7 +34,7 @@ export function GlobalModal() {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && closeModal()}>
       {content && (
-        <DialogContent>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{content.title}</DialogTitle>
           </DialogHeader>

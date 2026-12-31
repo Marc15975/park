@@ -1,10 +1,25 @@
 import { create } from "zustand";
 
 /** Cada modal de la aplicación: su tipo y los datos que necesita para abrirse. */
-export type Modal = {
+export type CategoryModal = {
   type: "category-form";
   category?: { id: number; name: string; description: string | null };
 };
+
+export type ServiceModal = {
+  type: "service-form";
+  service?: {
+    id: number;
+    name: string;
+    description: string | null;
+    price: string;
+    image: string | null;
+    categoryId: number;
+  };
+  categories: { id: number; name: string }[];
+};
+
+export type Modal = CategoryModal | ServiceModal;
 
 type ModalStore = {
   modal: Modal | null;

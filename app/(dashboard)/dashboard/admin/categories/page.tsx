@@ -1,3 +1,5 @@
+import { DeleteButton } from "@/components/delete-button";
+import { ModalButton } from "@/components/modals/modal-button";
 import {
   Table,
   TableBody,
@@ -7,8 +9,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { listCategories } from "@/lib/data/categories";
-import { DeleteButton } from "./delete-button";
-import { CategoryModalButton } from "./modal-button";
+import { deleteCategory } from "./actions";
 
 export default async function CategoriesPage() {
   const categories = await listCategories();
@@ -16,7 +17,7 @@ export default async function CategoriesPage() {
     <>
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold">Categorías</h1>
-        <CategoryModalButton>Nueva categoría</CategoryModalButton>
+        <ModalButton modal={{ type: "category-form" }}>Nueva categoría</ModalButton>
       </div>
 
       {categories.length === 0 ? (
@@ -39,14 +40,17 @@ export default async function CategoriesPage() {
                 <TableCell>{category._count.services}</TableCell>
                 <TableCell>
                   <div className="flex items-start gap-2">
-                    <CategoryModalButton
+                    <ModalButton
                       variant="outline"
                       size="sm"
-                      category={{ id: category.id, name: category.name, description: category.description }}
+                      modal={{ type: "category-form", category: { id: category.id, name: category.name, description: category.description } }}
                     >
                       Editar
-                    </CategoryModalButton>
-                    <DeleteButton id={category.id} name={category.name} />
+                    </ModalButton>
+                    <DeleteButton
+                      title={`¿Borrar la categoría «${category.name}»?`}
+                      action={deleteCategory.bind(null, category.id)}
+                    />
                   </div>
                 </TableCell>
               </TableRow>

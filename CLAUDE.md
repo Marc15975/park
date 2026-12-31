@@ -43,6 +43,7 @@ Responde en español. Los textos de la interfaz también van en español.
 | `components/` | Componentes de interfaz compartidos |
 | `lib/auth/` | Contraseñas, sesiones, permisos e intentos de acceso |
 | `lib/stores/` | Estado de interfaz con Zustand |
+| `lib/storage/` | Almacenamiento de imágenes |
 | `lib/data/` | Consultas a la base; cada una comprueba el permiso |
 | `lib/validation/` | Esquemas de validación |
 | `prisma/` | Esquema, migraciones y datos de prueba |
@@ -62,6 +63,11 @@ Responde en español. Los textos de la interfaz también van en español.
 - Las confirmaciones de borrado usan `AlertDialog` de shadcn.
 - En Zustand va solo estado de interfaz. Los datos del servidor y la sesión no se guardan ahí.
 - La Server Action de un modal devuelve `{ ok: true }` y llama a `revalidatePath`; no redirige.
+
+## Imágenes
+
+- Se guardan con `lib/storage/images.ts`: en `uploads/` en local y en Vercel Blob si hay `BLOB_READ_WRITE_TOKEN` o `BLOB_STORE_ID`.
+- Solo JPG, PNG o WEBP de hasta 2 MB, comprobando los bytes del archivo. No admitas SVG.
 
 ## Base de datos
 

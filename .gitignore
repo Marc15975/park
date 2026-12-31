@@ -37,6 +37,9 @@ yarn-error.log*
 # cliente de Prisma generado
 /generated/
 
+# imágenes subidas en desarrollo
+/uploads/
+
 # vercel
 .vercel
 

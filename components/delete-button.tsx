@@ -15,11 +15,16 @@ import {
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field";
 import type { FormState } from "@/lib/validation/form-state";
-import { deleteCategory } from "./actions";
 
-export function DeleteButton({ id, name }: { id: number; name: string }) {
+type Props = {
+  title: string;
+  /** Server Action ya enlazada con su id. */
+  action: () => Promise<FormState>;
+};
+
+export function DeleteButton({ title, action: remove }: Props) {
   const [open, setOpen] = useState(false);
-  const [state, action, pending] = useActionState(deleteCategory.bind(null, id), {} as FormState);
+  const [state, action, pending] = useActionState(remove, {} as FormState);
 
   function confirmDelete() {
     setOpen(false);
@@ -34,7 +39,7 @@ export function DeleteButton({ id, name }: { id: number; name: string }) {
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>¿Borrar la categoría «{name}»?</AlertDialogTitle>
+            <AlertDialogTitle>{title}</AlertDialogTitle>
             <AlertDialogDescription>Esta acción no se puede deshacer.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -45,7 +50,7 @@ export function DeleteButton({ id, name }: { id: number; name: string }) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      {state.message && <FieldError className="mt-1">{state.message}</FieldError>}
+      {state.message && <FieldError className="mt-1 whitespace-normal">{state.message}</FieldError>}
     </div>
   );
 }

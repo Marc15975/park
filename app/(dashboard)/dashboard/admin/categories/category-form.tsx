@@ -4,11 +4,11 @@ import { useActionState } from "react";
 import { FormField } from "@/components/form-field";
 import { Button } from "@/components/ui/button";
 import { FieldError, FieldGroup } from "@/components/ui/field";
-import { useModalStore, type Modal } from "@/lib/stores/modal-store";
+import { useModalStore, type CategoryModal } from "@/lib/stores/modal-store";
 import type { FormState } from "@/lib/validation/form-state";
 import { saveCategory } from "./actions";
 
-export function CategoryForm({ category }: { category: Modal["category"] }) {
+export function CategoryForm({ category }: { category: CategoryModal["category"] }) {
   const closeModal = useModalStore((store) => store.closeModal);
   const [state, action, pending] = useActionState(async (previous: FormState, form: FormData) => {
     const { version } = useModalStore.getState();
