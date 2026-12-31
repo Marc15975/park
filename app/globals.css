@@ -2,14 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* `dark:` sigue al sistema operativo, salvo dentro de las páginas públicas, que son siempre claras. */
-@custom-variant dark {
-  @media (prefers-color-scheme: dark) {
-    &:not(.theme-light, .theme-light *) {
-      @slot;
-    }
-  }
-}
+/* `dark:` sigue al tema elegido, que `lib/theme.ts` deja en `<html data-theme>`. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-background: var(--background);
@@ -56,8 +50,8 @@
 }
 
 /* Paleta de la portada: morados de la ilustración. */
-:root,
-.theme-light {
+:root {
+  color-scheme: light;
   --background: #f6f4f9;
   --foreground: #151515;
   --card: #ffffff;
@@ -92,41 +86,39 @@
   --sidebar-ring: #a873cc;
 }
 
-/* El tema sigue al del sistema operativo. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #141120;
-    --foreground: #f6f4f9;
-    --card: #1e1a2d;
-    --card-foreground: #f6f4f9;
-    --popover: #1e1a2d;
-    --popover-foreground: #f6f4f9;
-    --primary: #a873cc;
-    --primary-foreground: #1d0f2b;
-    --secondary: #2f2944;
-    --secondary-foreground: #f6f4f9;
-    --muted: #1f1938;
-    --muted-foreground: #b3b3b3;
-    --accent: #3b2a55;
-    --accent-foreground: #eaddf6;
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: rgb(255 255 255 / 10%);
-    --input: rgb(255 255 255 / 16%);
-    --ring: #a873cc;
-    --chart-1: #a873cc;
-    --chart-2: #6d3a8c;
-    --chart-3: #6b3b6e;
-    --chart-4: #d9735a;
-    --chart-5: #ffd541;
-    --sidebar: #1a1628;
-    --sidebar-foreground: #f6f4f9;
-    --sidebar-primary: #6d3a8c;
-    --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #2f2944;
-    --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: rgb(255 255 255 / 10%);
-    --sidebar-ring: #a873cc;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #141120;
+  --foreground: #f6f4f9;
+  --card: #1e1a2d;
+  --card-foreground: #f6f4f9;
+  --popover: #1e1a2d;
+  --popover-foreground: #f6f4f9;
+  --primary: #a873cc;
+  --primary-foreground: #1d0f2b;
+  --secondary: #2f2944;
+  --secondary-foreground: #f6f4f9;
+  --muted: #1f1938;
+  --muted-foreground: #b3b3b3;
+  --accent: #3b2a55;
+  --accent-foreground: #eaddf6;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 16%);
+  --ring: #a873cc;
+  --chart-1: #a873cc;
+  --chart-2: #6d3a8c;
+  --chart-3: #6b3b6e;
+  --chart-4: #d9735a;
+  --chart-5: #ffd541;
+  --sidebar: #1a1628;
+  --sidebar-foreground: #f6f4f9;
+  --sidebar-primary: #6d3a8c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2f2944;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 10%);
+  --sidebar-ring: #a873cc;
 }
 
 @layer base {

@@ -1,6 +1,7 @@
 "use client";
 
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { MobileMenu } from "@/components/public/mobile-menu";
 import { useCleanPathname, useT } from "@/lib/i18n/client";
 import Link from "next/link";
@@ -78,7 +79,10 @@ export function PublicNavbar({ signedIn, logout }: Props) {
               </button>
             </form>
           )}
-          <LanguageSwitcher />
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <ThemeSwitcher />
+          </div>
         </nav>
         </div>
       </header>

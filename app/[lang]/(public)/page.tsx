@@ -47,7 +47,7 @@ export default async function Home() {
       </section>
 
       <div className="relative z-10 mx-auto -mt-24 max-w-[1200px] px-4">
-        <div className="rounded-md bg-white px-4 py-10 text-center shadow-[0_20px_40px_rgb(0_0_0/0.15)]">
+        <div className="rounded-md bg-card px-4 py-10 text-center shadow-[0_20px_40px_rgb(0_0_0/0.15)]">
           <h2 className={`${serif} text-4xl tracking-tight sm:text-6xl`}>Monte Mayor</h2>
           <Suspense>
             <ParkFigures />
@@ -57,7 +57,7 @@ export default async function Home() {
 
       <section id="visit" className="mx-auto max-w-[1200px] scroll-mt-20 px-4 pt-24">
         <h2 className={`${serif} text-center text-3xl sm:text-[45px]`}>{t("Arma tu visita")}</h2>
-        <p className="mt-3 text-center font-light text-[#444]">
+        <p className="mt-3 text-center font-light text-muted-foreground">
           {t("Elige lo que quieres disfrutar y mira cuánto te costará.")}
         </p>
         <Suspense fallback={<LoadingText className="mt-8 text-center" />}>
@@ -65,20 +65,20 @@ export default async function Home() {
         </Suspense>
       </section>
 
-      <section className="mt-24 bg-white py-20">
+      <section className="mt-24 bg-card py-20">
         <div className="mx-auto max-w-[1200px] px-4">
           <h2 className={`${serif} text-center text-3xl sm:text-[45px]`}>{t("Cómo funciona")}</h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-3">
             {STEPS.map(({ icon: Icon, title, text }, index) => (
               <li key={title} className="reveal text-center">
-                <span className="relative mx-auto flex size-20 items-center justify-center rounded-full bg-[#f6f4f9] text-[#6d3a8c]">
+                <span className="relative mx-auto flex size-20 items-center justify-center rounded-full bg-background text-primary">
                   <Icon className="size-9" />
                   <span className="absolute -top-1 -right-1 flex size-7 items-center justify-center rounded-full bg-[#1f1938] text-sm font-semibold text-white">
                     {index + 1}
                   </span>
                 </span>
                 <h3 className={`${serif} mt-5 text-xl`}>{t(title)}</h3>
-                <p className="mx-auto mt-2 max-w-64 text-sm font-light text-[#444]">{t(text)}</p>
+                <p className="mx-auto mt-2 max-w-64 text-sm font-light text-muted-foreground">{t(text)}</p>
               </li>
             ))}
           </ol>
@@ -99,19 +99,19 @@ export default async function Home() {
           />
         </div>
         <div>
-          <p className="text-sm font-semibold text-[#6d3a8c]">{t("Quiénes somos")}</p>
+          <p className="text-sm font-semibold text-primary">{t("Quiénes somos")}</p>
           <h2 className={`${serif} mt-2 text-3xl tracking-tight sm:text-[45px]`}>{t("Sobre Nosotros")}</h2>
-          <p className="mt-5 text-lg leading-8 font-light text-[#333]">
+          <p className="mt-5 text-lg leading-8 font-light text-muted-foreground">
             {t("Somos un grupo de desarrolladores humildes con una gran ambición, dispuestos a mejorar, con la intención de innovar en el ámbito tecnológico.")}
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="rounded-md border border-[#e6dff0] bg-white p-5">
-                <span className="flex size-10 items-center justify-center rounded-sm bg-[#f1e8f7] text-[#6d3a8c]">
+              <li key={title} className="rounded-md border bg-card p-5">
+                <span className="flex size-10 items-center justify-center rounded-sm bg-accent text-primary">
                   <Icon className="size-5" />
                 </span>
                 <h3 className={`${serif} mt-3`}>{t(title)}</h3>
-                <p className="mt-1 text-sm font-light text-[#444]">{t(text)}</p>
+                <p className="mt-1 text-sm font-light text-muted-foreground">{t(text)}</p>
               </li>
             ))}
           </ul>

@@ -1,3 +1,4 @@
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { getT } from "@/lib/i18n/server";
 import Image from "next/image";
@@ -38,7 +39,10 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
       </aside>
 
       <section className="relative flex flex-col px-5 py-6 sm:px-10">
-        <LanguageSwitcher className="absolute top-5 right-5" />
+        <div className="absolute top-4 right-4 flex items-center gap-2">
+          <LanguageSwitcher />
+          <ThemeSwitcher />
+        </div>
         <Link href="/" className="flex items-center gap-2 self-start text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" />
           {t("Volver al inicio")}

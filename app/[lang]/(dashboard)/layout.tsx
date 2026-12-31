@@ -1,3 +1,4 @@
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import type { TextKey } from "@/lib/i18n/translate";
 import { getT } from "@/lib/i18n/server";
@@ -68,7 +69,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
             <Suspense>
               <PageBreadcrumb />
             </Suspense>
-            <LanguageSwitcher className="ml-auto" />
+            <div className="ml-auto flex items-center gap-2">
+              <LanguageSwitcher />
+              <ThemeSwitcher />
+            </div>
           </header>
           <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
             <Suspense fallback={<LoadingText />}>{children}</Suspense>

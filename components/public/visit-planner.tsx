@@ -36,7 +36,7 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
             variant="ghost"
             aria-pressed={filter === category.id}
             onClick={() => setFilter(category.id)}
-            className="rounded-sm bg-white px-5 text-[#151515] shadow-sm hover:bg-[#e7e7e7] hover:text-[#151515] aria-pressed:bg-[#1f1938] aria-pressed:text-white dark:hover:bg-[#e7e7e7]"
+            className="rounded-sm bg-card px-5 text-foreground shadow-sm hover:bg-muted hover:text-foreground aria-pressed:bg-[#1f1938] aria-pressed:text-white dark:aria-pressed:bg-primary dark:aria-pressed:text-primary-foreground"
           >
             {category.name}
           </Button>
@@ -50,7 +50,7 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
             <li
               key={service.id}
               className={cn(
-                "flex flex-col overflow-hidden rounded-md bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl",
+                "flex flex-col overflow-hidden rounded-md bg-card shadow-md transition hover:-translate-y-1 hover:shadow-xl",
                 quantity > 0 && "ring-2 ring-[#c79be8]",
               )}
             >
@@ -60,13 +60,13 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
                 ) : (
                   <FerrisWheel className="size-14 text-white/40" />
                 )}
-                <span className="absolute top-3 right-3 rounded-sm bg-white px-3 py-1 text-sm font-semibold">
+                <span className="absolute top-3 right-3 rounded-sm bg-card px-3 py-1 text-sm font-semibold">
                   Bs {service.price}
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <h3 className={`${serif} text-xl`}>{service.name}</h3>
-                <p className="mt-1 flex-1 text-sm font-light text-[#444]">{service.description}</p>
+                <p className="mt-1 flex-1 text-sm font-light text-muted-foreground">{service.description}</p>
                 <div className="mt-4 flex justify-end">
                   <QuantityStepper
                     name={service.name}

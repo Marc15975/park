@@ -14,6 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { ThemeOptions } from "@/components/theme-switcher";
 import { useChangeLocale, useCleanPathname, useLocale, useT } from "@/lib/i18n/client";
 import { LOCALES, toLocale } from "@/lib/i18n/config";
 import type { TextKey } from "@/lib/i18n/translate";
@@ -74,6 +75,8 @@ export function MobileMenu({ links, signedIn, logout }: Props) {
             ))}
           </DropdownMenuRadioGroup>
         </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <ThemeOptions />
       </DropdownMenuContent>
     </DropdownMenu>
   );

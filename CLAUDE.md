@@ -70,6 +70,7 @@ Responde en español. La interfaz está en español e inglés (ver «Idiomas»).
 - El panel usa el `sidebar` de shadcn. Las secciones del menú y del inicio se declaran en `lib/navigation.ts`.
 - Las listas usan `components/data-table.tsx`, con buscador y páginas. La distribución sigue la del sistema anterior.
 
+- Hay tema claro y oscuro (`lib/theme.ts`, atributo `data-theme` en `<html>`), también en las páginas públicas. Las superficies usan colores del tema (`bg-card`, `text-muted-foreground`), no `bg-white` ni grises sueltos.
 - La paleta (los morados de la ilustración de la portada) está en las variables de `app/globals.css`: usa los colores del tema, no valores sueltos. Títulos en Outfit y texto en Plus Jakarta Sans, sin mayúsculas forzadas.
 
 ## Modales
