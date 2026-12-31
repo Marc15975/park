@@ -5,6 +5,7 @@ import { LoadingText } from "@/components/loading-text";
 import Link from "next/link";
 import { Suspense } from "react";
 import { FerrisWheel } from "lucide-react";
+import { AppSidebarProvider } from "@/components/app-sidebar-provider";
 import { GlobalModal } from "@/components/modals/global-modal";
 import { NavMenu } from "@/components/nav-menu";
 import { PageBreadcrumb } from "@/components/page-breadcrumb";
@@ -18,7 +19,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarProvider,
   SidebarRail,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
@@ -32,7 +32,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const t = await getT();
   return (
     <TooltipProvider>
-      <SidebarProvider>
+      <AppSidebarProvider>
         <Sidebar collapsible="icon">
           <SidebarHeader className="border-b">
             <SidebarMenu>
@@ -77,7 +77,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <Suspense>
           <GlobalModal />
         </Suspense>
-      </SidebarProvider>
+      </AppSidebarProvider>
     </TooltipProvider>
   );
 }

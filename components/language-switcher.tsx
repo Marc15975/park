@@ -1,6 +1,6 @@
 "use client";
 
-import { changeLocale, useLocale } from "@/lib/i18n/client";
+import { useChangeLocale, useLocale } from "@/lib/i18n/client";
 import { LOCALES } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +8,7 @@ const NAMES = { es: "Español", en: "English" };
 
 export function LanguageSwitcher({ className }: { className?: string }) {
   const current = useLocale();
+  const changeLocale = useChangeLocale();
   return (
     <div role="group" aria-label="Idioma / Language" className={cn("flex gap-1 text-xs font-semibold", className)}>
       {LOCALES.map((locale) => (
