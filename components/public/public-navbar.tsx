@@ -65,7 +65,7 @@ export function PublicNavbar() {
           type="button"
           aria-label="Volver arriba"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed right-10 bottom-10 z-20 flex [body:has([data-visit-total])_&]:hidden size-[60px] items-center justify-center rounded-sm bg-[#c79be8] text-white transition-colors hover:bg-[#1f1938]"
+          className="fixed right-5 bottom-5 z-20 flex [body:has([data-visit-total])_&]:hidden size-11 items-center justify-center rounded-sm bg-[#c79be8] text-white transition-colors hover:bg-[#1f1938]"
         >
           <ChevronUp className="size-6" />
         </button>

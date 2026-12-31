@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ReceiptText, Ticket, UserPlus } from "lucide-react";
+import { QrCode, ReceiptText, Ticket, UserPlus } from "lucide-react";
 import { Attractions, ParkFigures } from "@/components/public/park-sections";
 import { ABOUT_IMAGE, HERO_IMAGE } from "@/lib/home-images";
 
@@ -12,6 +12,11 @@ const STEPS = [
   { icon: UserPlus, title: "Crea tu cuenta", text: "Regístrate gratis con tu correo." },
   { icon: Ticket, title: "Compra tus entradas", text: "En línea con pago simulado, o en caja con tu nombre o carnet." },
   { icon: ReceiptText, title: "Guarda tu comprobante", text: "Revísalo y descárgalo en PDF desde «Mis compras»." },
+];
+
+const HIGHLIGHTS = [
+  { icon: Ticket, title: "En línea o en caja", text: "Compra desde tu cuenta o directamente en el parque." },
+  { icon: QrCode, title: "Comprobante con QR", text: "Cada venta se puede verificar al escanearlo." },
 ];
 
 export default function Home() {
@@ -77,21 +82,37 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="reveal mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-10 px-4 py-24 lg:flex-row">
-        <Image
-          src={ABOUT_IMAGE}
-          alt="Montaña rusa"
-          width={483}
-          height={327}
-          unoptimized
-          className="h-auto w-full max-w-[483px] rounded-md shadow-xl"
-        />
-        <div className="lg:max-w-[470px]">
-          <h2 className={`${serif} text-3xl sm:text-[45px]`}>Sobre Nosotros</h2>
-          <p className="mt-6 text-[15px] leading-[25px] font-light text-[#333]">
+      <section className="reveal mx-auto grid max-w-[1200px] items-center gap-12 px-4 py-24 lg:grid-cols-2 lg:gap-16">
+        <div className="relative">
+          {/* Marco desplazado detrás de la ilustración. */}
+          <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-md bg-[#c79be8]/40" />
+          <Image
+            src={ABOUT_IMAGE}
+            alt="Carrusel iluminado al atardecer"
+            width={800}
+            height={640}
+            unoptimized
+            className="relative h-auto w-full rounded-md shadow-xl"
+          />
+        </div>
+        <div>
+          <p className="text-sm font-semibold text-[#6d3a8c]">Quiénes somos</p>
+          <h2 className={`${serif} mt-2 text-3xl tracking-tight sm:text-[45px]`}>Sobre Nosotros</h2>
+          <p className="mt-5 text-lg leading-8 font-light text-[#333]">
             Somos un grupo de desarrolladores humildes con una gran ambición, dispuestos a mejorar, con la
             intención de innovar en el ámbito tecnológico.
           </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="rounded-md border border-[#e6dff0] bg-white p-5">
+                <span className="flex size-10 items-center justify-center rounded-sm bg-[#f1e8f7] text-[#6d3a8c]">
+                  <Icon className="size-5" />
+                </span>
+                <h3 className={`${serif} mt-3`}>{title}</h3>
+                <p className="mt-1 text-sm font-light text-[#444]">{text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

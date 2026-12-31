@@ -1,3 +1,25 @@
+import Link from "next/link";
+import { FerrisWheel } from "lucide-react";
+
+const COLUMNS = [
+  {
+    title: "Parque",
+    links: [
+      { href: "/", label: "Inicio" },
+      { href: "/catalog", label: "Catálogo" },
+      { href: "/#visit", label: "Arma tu visita" },
+    ],
+  },
+  {
+    title: "Tu cuenta",
+    links: [
+      { href: "/login", label: "Iniciar sesión" },
+      { href: "/register", label: "Crear cuenta" },
+      { href: "/dashboard/my-purchases", label: "Mis compras" },
+    ],
+  },
+];
+
 // Iconos propios: la librería de iconos no incluye marcas.
 const SOCIAL = [
   { label: "Facebook", href: "#", path: "M14 8h3V4h-3c-2.8 0-4.5 1.9-4.5 4.6V11H7v4h2.5v7h4v-7H17l.6-4h-4.1V9c0-.6.2-1 .5-1Z" },
@@ -15,23 +37,51 @@ async function currentYear() {
 export async function PublicFooter() {
   const year = await currentYear();
   return (
-    <footer className="bg-[#1f1938] px-4 py-16 text-center text-white lg:pt-[120px] lg:pb-[110px]">
-      <ul className="flex justify-center gap-10">
-        {SOCIAL.map(({ label, href, path }) => (
-          <li key={label}>
-            <a
-              href={href}
-              aria-label={label}
-              className="flex size-12 items-center justify-center rounded-full bg-white/5 transition-colors hover:bg-[#8b52ad]"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-5">
-                <path d={path} />
-              </svg>
-            </a>
-          </li>
+    <footer className="border-t-4 border-[#6d3a8c] bg-[#1f1938] px-4 text-white">
+      <div className="mx-auto grid max-w-[1200px] gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+        <div className="sm:col-span-2 lg:col-span-1">
+          <p className="flex items-center gap-2 font-heading text-2xl font-bold">
+            <FerrisWheel className="size-8 text-[#c79be8]" />
+            Monte Mayor
+          </p>
+          <p className="mt-4 max-w-xs text-sm font-light text-white/70">
+            Entradas y servicios del parque de atracciones, en línea y en caja.
+          </p>
+          <ul className="mt-6 flex gap-3">
+            {SOCIAL.map(({ label, href, path }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  aria-label={label}
+                  className="flex size-10 items-center justify-center rounded-sm bg-white/10 transition-colors hover:bg-[#8b52ad]"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-4">
+                    <path d={path} />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {COLUMNS.map(({ title, links }) => (
+          <nav key={title} aria-label={title}>
+            <h2 className="font-heading font-semibold">{title}</h2>
+            <ul className="mt-4 space-y-3 text-sm font-light text-white/70">
+              {links.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className="transition-colors hover:text-[#c79be8]">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         ))}
-      </ul>
-      <p className="mt-11 text-sm font-light text-white/50 lg:mt-[100px]">© {year} Monte Mayor. Todos los derechos reservados.</p>
+      </div>
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-2 border-t border-white/10 pt-6 pb-20 text-xs font-light text-white/50 sm:flex-row sm:justify-between">
+        <p>© {year} Monte Mayor. Todos los derechos reservados.</p>
+        <p>Proyecto de portafolio. Las ventas son de prueba.</p>
+      </div>
     </footer>
   );
 }
