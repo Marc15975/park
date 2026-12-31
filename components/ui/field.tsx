@@ -1,5 +1,7 @@
 "use client"
 
+import { useMessage } from "@/lib/i18n/client"
+
 import { useMemo } from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -181,9 +183,10 @@ function FieldError({
 }: React.ComponentProps<"div"> & {
   errors?: Array<{ message?: string } | undefined>
 }) {
+  const translateMessage = useMessage()
   const content = useMemo(() => {
     if (children) {
-      return children
+      return typeof children === "string" ? translateMessage(children) : children
     }
 
     if (!errors?.length) {
@@ -206,7 +209,7 @@ function FieldError({
         )}
       </ul>
     )
-  }, [children, errors])
+  }, [children, errors, translateMessage])
 
   if (!content) {
     return null

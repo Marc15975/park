@@ -18,6 +18,7 @@ Contraseña de las tres: `MonteMayor2026`
 - Venta en caja y compra en línea con pago simulado.
 - Comprobante en PDF con código QR para verificarlo.
 - Roles y permisos, turnos de operadores y reportes en CSV.
+- Interfaz en español e inglés.
 
 ## Tecnología
 

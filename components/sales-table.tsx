@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n/server";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { DataTable } from "@/components/data-table";
@@ -5,7 +6,8 @@ import { formatDateTime, formatSaleNumber } from "@/lib/format";
 
 type Sale = { number: number; date: Date; customerName: string; total: string };
 
-export function SalesTable({ sales, showCustomer = false }: { sales: Sale[]; showCustomer?: boolean }) {
+export async function SalesTable({ sales, showCustomer = false }: { sales: Sale[]; showCustomer?: boolean }) {
+  const t = await getT();
   return (
     <DataTable
       columns={[
@@ -28,7 +30,7 @@ export function SalesTable({ sales, showCustomer = false }: { sales: Sale[]; sho
               href={`/dashboard/receipts/${sale.number}`}
               className={buttonVariants({ variant: "outline", size: "sm" })}
             >
-              Ver
+              {t("Ver")}
             </Link>
           ),
         },

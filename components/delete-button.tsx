@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { startTransition, useActionState, useState } from "react";
 import {
   AlertDialog,
@@ -23,6 +24,7 @@ type Props = {
 };
 
 export function DeleteButton({ title, action: remove }: Props) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState(remove, {} as FormState);
 
@@ -35,17 +37,17 @@ export function DeleteButton({ title, action: remove }: Props) {
     <div>
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogTrigger render={<Button variant="destructive" size="sm" disabled={pending} />}>
-          Borrar
+          {t("Borrar")}
         </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{title}</AlertDialogTitle>
-            <AlertDialogDescription>Esta acción no se puede deshacer.</AlertDialogDescription>
+            <AlertDialogDescription>{t("Esta acción no se puede deshacer.")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>{t("Cancelar")}</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={confirmDelete}>
-              Borrar
+              {t("Borrar")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

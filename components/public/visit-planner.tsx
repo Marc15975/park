@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -19,6 +20,7 @@ type Category = {
 
 /** El visitante arma su visita; la selección se recuerda hasta que la compre en línea. */
 export function VisitPlanner({ categories }: { categories: Category[] }) {
+  const t = useT();
   const [filter, setFilter] = useState<number | null>(null);
   const all = categories.flatMap((category) => category.services);
   const visible = filter === null ? all : (categories.find((c) => c.id === filter)?.services ?? []);
@@ -27,7 +29,7 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
   return (
     <>
       <div className="mt-8 flex flex-wrap justify-center gap-2">
-        {[{ id: null, name: "Todo" }, ...categories].map((category) => (
+        {[{ id: null, name: t("Todo") }, ...categories].map((category) => (
           <Button
             key={category.id ?? "all"}
             type="button"
@@ -86,23 +88,23 @@ export function VisitPlanner({ categories }: { categories: Category[] }) {
         >
           <div>
             <p className="text-sm font-light text-white/70">
-              Tu visita: {count} {count === 1 ? "entrada" : "entradas"} ·{" "}
+              {t("Tu visita: {count} {unit}", { count, unit: count === 1 ? t("entrada") : t("entradas") })} ·{" "}
               {chosen.map((item) => `${item.quantity} × ${item.name}`).join(", ")}
             </p>
             <p aria-live="polite" className={`${serif} mt-1 text-3xl`}>
               Total: Bs {total}
             </p>
-            <p className="text-xs font-light text-white/60">Puedes pagarlo en línea (simulado) o en caja.</p>
+            <p className="text-xs font-light text-white/60">{t("Puedes pagarlo en línea (simulado) o en caja.")}</p>
           </div>
           <div className="flex items-center gap-4">
             <button type="button" onClick={clear} className="text-sm underline">
-              Vaciar
+              {t("Vaciar")}
             </button>
             <Link
               href="/dashboard/buy"
               className="rounded-sm bg-[#6d3a8c] px-4 py-2.5 text-sm font-medium hover:bg-[#8b52ad]"
             >
-              Comprar en línea
+              {t("Comprar en línea")}
             </Link>
           </div>
         </div>

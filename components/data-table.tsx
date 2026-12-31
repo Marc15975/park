@@ -1,5 +1,7 @@
 "use client";
 
+import type { TextKey } from "@/lib/i18n/translate";
+import { useT } from "@/lib/i18n/client";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +20,7 @@ type Props = {
 };
 
 export function DataTable({ columns, rows }: Props) {
+  const t = useT();
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
   const view = paginate(rows, query, page, PAGE_SIZE);
@@ -26,8 +29,8 @@ export function DataTable({ columns, rows }: Props) {
     <div className="mt-6 rounded-xl border bg-card p-3 shadow-sm">
       <Input
         type="search"
-        aria-label="Buscar en la tabla"
-        placeholder="Buscar…"
+        aria-label={t("Buscar en la tabla")}
+        placeholder={t("Buscar…")}
         className="mb-3 max-w-xs"
         value={query}
         onChange={(event) => {
@@ -40,7 +43,7 @@ export function DataTable({ columns, rows }: Props) {
           <TableRow>
             {columns.map((column) => (
               <TableHead key={column.label} className={column.className}>
-                {column.label}
+                {t(column.label as TextKey)}
               </TableHead>
             ))}
           </TableRow>
@@ -58,7 +61,7 @@ export function DataTable({ columns, rows }: Props) {
           {view.total === 0 && (
             <TableRow>
               <TableCell colSpan={columns.length} className="text-center text-muted-foreground">
-                Sin resultados.
+                {t("Sin resultados.")}
               </TableCell>
             </TableRow>
           )}
@@ -66,7 +69,8 @@ export function DataTable({ columns, rows }: Props) {
       </Table>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
         <span>
-          {view.total} {view.total === 1 ? "registro" : "registros"} · página {view.page} de {view.pages}
+          {view.total} {view.total === 1 ? t("registro") : t("registros")} ·{" "}
+          {t("página {page} de {pages}", { page: view.page, pages: view.pages })}
         </span>
         <div className="flex gap-2">
           <Button
@@ -75,7 +79,7 @@ export function DataTable({ columns, rows }: Props) {
             disabled={view.page === 1}
             onClick={() => setPage(view.page - 1)}
           >
-            Anterior
+            {t("Anterior")}
           </Button>
           <Button
             variant="outline"
@@ -83,7 +87,7 @@ export function DataTable({ columns, rows }: Props) {
             disabled={view.page === view.pages}
             onClick={() => setPage(view.page + 1)}
           >
-            Siguiente
+            {t("Siguiente")}
           </Button>
         </div>
       </div>

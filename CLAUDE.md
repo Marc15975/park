@@ -4,7 +4,7 @@
 
 Sistema de venta de entradas y servicios de un parque de atracciones ("Monte Mayor"). Es un proyecto de portafolio que rehace en Next.js un sistema Laravel. No hay datos reales y las ventas son de prueba.
 
-Responde en español. Los textos de la interfaz también van en español.
+Responde en español. La interfaz está en español e inglés (ver «Idiomas»).
 
 ## Límites
 
@@ -34,13 +34,13 @@ Responde en español. Los textos de la interfaz también van en español.
 
 - Carpetas, archivos y rutas URL van en inglés, en minúsculas y con guiones (`my-purchases`, `rate-limit.ts`).
 - El código también va en inglés: variables, funciones, tipos, componentes, modelos, columnas, valores de `enum` y comandos de `package.json`.
-- Los textos que ve el usuario y los comentarios van en español, aunque la ruta esté en inglés.
+- Los textos que ve el usuario (ver «Idiomas») y los comentarios van en español, aunque la ruta esté en inglés.
 
 | Carpeta | Contenido |
 |---|---|
-| `app/(auth)/` | `/login` y `/register` |
-| `app/(public)/` | Portada y `/catalog`, sin sesión. Su diseño parte del sistema anterior y lo mejora. No inventes datos del parque (horarios, dirección, opiniones) |
-| `app/(dashboard)/dashboard/` | Panel con sesión: `admin/`, `cashier/`, `my-purchases/`, `buy/`, `profile/`, `receipts/` |
+| `app/[lang]/(auth)/` | `/login` y `/register` |
+| `app/[lang]/(public)/` | Portada y `/catalog`, sin sesión. Su diseño parte del sistema anterior y lo mejora. No inventes datos del parque (horarios, dirección, opiniones) |
+| `app/[lang]/(dashboard)/dashboard/` | Panel con sesión: `admin/`, `cashier/`, `my-purchases/`, `buy/`, `profile/`, `receipts/` |
 | `components/` | Componentes de interfaz compartidos |
 | `hooks/` | Hooks de React compartidos |
 | `lib/auth/` | Contraseñas, sesiones, permisos e intentos de acceso |
@@ -51,6 +51,15 @@ Responde en español. Los textos de la interfaz también van en español.
 | `prisma/` | Esquema, migraciones y datos de prueba |
 | `scripts/` | Comandos de mantenimiento |
 | `tests/` | Pruebas automáticas |
+
+## Idiomas
+
+- Las páginas viven en `app/[lang]/`. El Proxy antepone el idioma de la cookie `lang` sin cambiar la dirección visible. Los Route Handlers quedan fuera de `[lang]`.
+- El texto en español es la clave: `t("Guardar")`, con su inglés en `lib/i18n/en.ts`. No escribas texto visible sin `t()`.
+- `getT()` en páginas y layouts, `useT()` en componentes de cliente, `getRequestLocale()` en acciones y Route Handlers.
+- Las validaciones devuelven el mensaje en español y `FieldError` lo traduce. Todo mensaje nuevo necesita su entrada en `en.ts`.
+- En el cliente usa `useCleanPathname()`, no `usePathname()`: la ruta interna lleva el idioma.
+- Los datos (nombres de servicios y categorías) no se traducen.
 
 ## Interfaz
 

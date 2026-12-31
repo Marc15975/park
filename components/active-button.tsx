@@ -1,5 +1,6 @@
 "use client";
 
+import { useMessage } from "@/lib/i18n/client";
 import { useTransition } from "react";
 import { Button } from "@/components/ui/button";
 
@@ -11,10 +12,11 @@ type Props = {
 };
 
 export function ActiveButton({ active, action, labels = ["Desactivar", "Activar"] }: Props) {
+  const translate = useMessage();
   const [pending, startTransition] = useTransition();
   return (
     <Button variant="outline" size="sm" disabled={pending} onClick={() => startTransition(action)}>
-      {active ? labels[0] : labels[1]}
+      {translate(active ? labels[0] : labels[1])}
     </Button>
   );
 }

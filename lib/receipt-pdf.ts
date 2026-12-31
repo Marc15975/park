@@ -1,3 +1,5 @@
+import type { Locale } from "./i18n/config";
+import { translator } from "./i18n/translate";
 import { PDFDocument, rgb, StandardFonts, type PDFFont } from "pdf-lib";
 import type { Receipt } from "@/lib/data/sales";
 import { formatDateTime, formatSaleNumber } from "./format";
@@ -9,7 +11,8 @@ const RIGHT = WIDTH - MARGIN;
 const QR_SIZE = 110;
 const PURPLE = rgb(0.43, 0.23, 0.55);
 
-export async function createReceiptPdf(sale: Receipt) {
+export async function createReceiptPdf(sale: Receipt, locale: Locale = "es") {
+  const t = translator(locale);
   const pdf = await PDFDocument.create();
   const regular = await pdf.embedFont(StandardFonts.Helvetica);
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
@@ -40,15 +43,15 @@ export async function createReceiptPdf(sale: Receipt) {
   page.drawRectangle({ x: 0, y: height - 6, width: WIDTH, height: 6, color: PURPLE });
   center("Monte Mayor", bold, 16);
   y -= 16;
-  center("Comprobante de venta", regular, 10);
+  center(t("Comprobante de venta"), regular, 10);
   y -= 14;
-  center(`N.º ${formatSaleNumber(sale.number)}`, bold, 11);
+  center(`${t("N.º")} ${formatSaleNumber(sale.number)}`, bold, 11);
   y -= 20;
   for (const detail of [
-    `Fecha: ${formatDateTime(sale.date)}`,
-    `Cliente: ${sale.customerName}`,
-    `Carnet: ${sale.customerNationalId ?? "—"}`,
-    sale.online ? "Compra en línea (pago simulado)" : `Atendido por: ${sale.cashierName}`,
+    `${t("Fecha")}: ${formatDateTime(sale.date)}`,
+    `${t("Cliente")}: ${sale.customerName}`,
+    `${t("Carnet")}: ${sale.customerNationalId ?? "—"}`,
+    sale.online ? t("Compra en línea (pago simulado)") : `${t("Atendido por")}: ${sale.cashierName}`,
   ]) {
     write(fit(detail, RIGHT - MARGIN), MARGIN);
     y -= 13;
@@ -59,23 +62,23 @@ export async function createReceiptPdf(sale: Receipt) {
     y -= 13;
     write(fit(item.serviceName, RIGHT - MARGIN, bold), MARGIN, bold);
     y -= 13;
-    const discount = Number(item.discount) > 0 ? `  (desc. ${item.discount}%)` : "";
+    const discount = Number(item.discount) > 0 ? `  (${t("desc.")} ${item.discount}%)` : "";
     write(`${item.quantity} x ${item.unitPrice}${discount}`, MARGIN);
     right(item.subtotal);
   }
   y -= 8;
   separator();
   y -= 18;
-  write("TOTAL", MARGIN, bold, 12);
+  write(t("TOTAL"), MARGIN, bold, 12);
   right(`Bs ${sale.total}`, bold, 12);
 
   const qr = await pdf.embedPng(await qrDataUrl(sale.verificationUrl));
   y -= QR_SIZE + 14;
   page.drawImage(qr, { x: (WIDTH - QR_SIZE) / 2, y, width: QR_SIZE, height: QR_SIZE });
   y -= 10;
-  center("Escanea para verificar");
+  center(t("Escanea para verificar"));
   y -= 20;
-  center("Documento de prueba sin valor fiscal.", regular, 8);
+  center(t("Documento de prueba sin valor fiscal."), regular, 8);
 
   return pdf.save();
 }

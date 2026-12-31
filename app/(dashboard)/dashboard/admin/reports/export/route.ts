@@ -1,3 +1,5 @@
+import { getRequestLocale } from "@/lib/i18n/server";
+import { translator } from "@/lib/i18n/translate";
 import type { NextRequest } from "next/server";
 import { csvAmount, toCsv } from "@/lib/csv";
 import { listSaleLines } from "@/lib/data/reports";
@@ -14,14 +16,15 @@ export async function GET(request: NextRequest) {
   const lines = await listSaleLines(range);
   if (error) return new Response(error, { status: 400 });
 
+  const t = translator(await getRequestLocale());
   const csv = toCsv([
-    ["N.º", "Fecha", "Cliente", "Carnet", "Cajero", "Servicio", "Precio", "Cantidad", "Descuento %", "Subtotal"],
+    [t("N.º"), t("Fecha"), t("Cliente"), t("Carnet"), t("Cajero"), t("Servicio"), t("Precio"), t("Cantidad"), t("Descuento %"), t("Subtotal")],
     ...lines.map((line) => [
       formatSaleNumber(line.number),
       formatDateTime(line.date),
       line.customerName,
       line.customerNationalId,
-      line.cashierName,
+      line.cashierName === "En línea" ? t("En línea") : line.cashierName,
       line.serviceName,
       csvAmount(line.unitPrice),
       String(line.quantity),

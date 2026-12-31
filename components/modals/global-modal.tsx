@@ -1,15 +1,17 @@
 "use client";
 
+import type { TextKey } from "@/lib/i18n/translate";
+import { useT } from "@/lib/i18n/client";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { CategoryForm } from "@/app/(dashboard)/dashboard/admin/categories/category-form";
-import { ShiftForm } from "@/app/(dashboard)/dashboard/admin/operators/shift-form";
-import { ServiceForm } from "@/app/(dashboard)/dashboard/admin/services/service-form";
-import { StaffForm } from "@/app/(dashboard)/dashboard/admin/users/staff-form";
-import { SaleForm } from "@/app/(dashboard)/dashboard/cashier/sales/sale-form";
-import { CustomerForm } from "@/app/(dashboard)/dashboard/cashier/customers/customer-form";
-import { PasswordForm } from "@/app/(dashboard)/dashboard/profile/password-form";
-import { ProfileForm } from "@/app/(dashboard)/dashboard/profile/profile-form";
+import { CategoryForm } from "@/app/[lang]/(dashboard)/dashboard/admin/categories/category-form";
+import { ShiftForm } from "@/app/[lang]/(dashboard)/dashboard/admin/operators/shift-form";
+import { ServiceForm } from "@/app/[lang]/(dashboard)/dashboard/admin/services/service-form";
+import { StaffForm } from "@/app/[lang]/(dashboard)/dashboard/admin/users/staff-form";
+import { SaleForm } from "@/app/[lang]/(dashboard)/dashboard/cashier/sales/sale-form";
+import { CustomerForm } from "@/app/[lang]/(dashboard)/dashboard/cashier/customers/customer-form";
+import { PasswordForm } from "@/app/[lang]/(dashboard)/dashboard/profile/password-form";
+import { ProfileForm } from "@/app/[lang]/(dashboard)/dashboard/profile/profile-form";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useModalStore, type Modal } from "@/lib/stores/modal-store";
 import { cn } from "@/lib/utils";
@@ -56,6 +58,7 @@ function renderModal(modal: Modal): { title: string; body: React.ReactNode; wide
 }
 
 export function GlobalModal() {
+  const t = useT();
   const { modal, isOpen, version, closeModal } = useModalStore();
   const pathname = usePathname();
 
@@ -68,7 +71,7 @@ export function GlobalModal() {
       {content && (
         <DialogContent className={cn("max-h-[90vh] overflow-y-auto", content.wide && "sm:max-w-2xl")}>
           <DialogHeader>
-            <DialogTitle>{content.title}</DialogTitle>
+            <DialogTitle>{t(content.title as TextKey)}</DialogTitle>
           </DialogHeader>
           <div key={version}>{content.body}</div>
         </DialogContent>

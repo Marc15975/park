@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import { useId, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -14,6 +15,7 @@ type Props = React.ComponentProps<typeof Input> & {
 };
 
 export function FormField({ label, name, errors, icon, type, className, ...props }: Props) {
+  const t = useT();
   // Next conserva ocultas las páginas anteriores: un `id` fijo se repetiría.
   const id = useId();
   const [visible, setVisible] = useState(false);
@@ -40,7 +42,7 @@ export function FormField({ label, name, errors, icon, type, className, ...props
         {password && (
           <button
             type="button"
-            aria-label={visible ? "Ocultar contraseña" : "Mostrar contraseña"}
+            aria-label={visible ? t("Ocultar contraseña") : t("Mostrar contraseña")}
             aria-pressed={visible}
             onClick={() => setVisible((value) => !value)}
             className="absolute top-1/2 right-1 flex size-7 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"

@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import Link from "next/link";
 import { startTransition } from "react";
 import { ChevronsUpDown, Globe, LogOut, UserRound } from "lucide-react";
@@ -24,6 +25,7 @@ type Props = {
 };
 
 export function UserMenu({ name, email, role, logout }: Props) {
+  const t = useT();
   const { isMobile, setOpenMobile } = useSidebar();
   const initials = name
     .split(" ")
@@ -36,7 +38,7 @@ export function UserMenu({ name, email, role, logout }: Props) {
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<SidebarMenuButton size="lg" aria-label="Menú de tu cuenta" />}>
+          <DropdownMenuTrigger render={<SidebarMenuButton size="lg" aria-label={t("Menú de tu cuenta")} />}>
             <Avatar>
               <AvatarFallback className="bg-sidebar-primary text-sidebar-primary-foreground">{initials}</AvatarFallback>
             </Avatar>
@@ -51,17 +53,17 @@ export function UserMenu({ name, email, role, logout }: Props) {
               <DropdownMenuLabel className="truncate">{email}</DropdownMenuLabel>
               <DropdownMenuItem render={<Link href="/dashboard/profile" onClick={() => setOpenMobile(false)} />}>
                 <UserRound />
-                Mi perfil
+                {t("Mi perfil")}
               </DropdownMenuItem>
               <DropdownMenuItem render={<Link href="/" />}>
                 <Globe />
-                Ver sitio público
+                {t("Ver sitio público")}
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => startTransition(logout)}>
               <LogOut />
-              Cerrar sesión
+              {t("Cerrar sesión")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

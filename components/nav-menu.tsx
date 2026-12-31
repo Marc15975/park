@@ -1,7 +1,8 @@
 "use client";
 
+import type { TextKey } from "@/lib/i18n/translate";
+import { useCleanPathname, useT } from "@/lib/i18n/client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -15,7 +16,8 @@ import type { Role } from "@/generated/prisma/enums";
 import { HOME, navigationFor } from "@/lib/navigation";
 
 export function NavMenu({ role }: { role: Role }) {
-  const pathname = usePathname();
+  const t = useT();
+  const pathname = useCleanPathname();
   const { setOpenMobile } = useSidebar();
 
   const item = ({ href, label, icon: Icon }: { href: string; label: string; icon: React.ComponentType }) => {
@@ -25,7 +27,7 @@ export function NavMenu({ role }: { role: Role }) {
         <SidebarMenuButton
           isActive={active}
           // Con el menú reducido a iconos, el nombre aparece al pasar el ratón.
-          tooltip={label}
+          tooltip={t(label as TextKey)}
           className="data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground"
           // En el móvil el menú es un panel: se cierra al elegir.
           render={
@@ -37,14 +39,14 @@ export function NavMenu({ role }: { role: Role }) {
           }
         >
           <Icon />
-          <span>{label}</span>
+          <span>{t(label as TextKey)}</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
     );
   };
 
   return (
-    <nav aria-label="Principal">
+    <nav aria-label={t("Principal")}>
       <SidebarGroup>
         <SidebarGroupContent>
           <SidebarMenu>{item(HOME)}</SidebarMenu>
@@ -55,7 +57,7 @@ export function NavMenu({ role }: { role: Role }) {
           {/* Con un solo enlace, el título lo repetiría. */}
           {group.items.length > 1 && (
             <SidebarGroupLabel render={<Link href={group.href} onClick={() => setOpenMobile(false)} />}>
-              {group.label}
+              {t(group.label as TextKey)}
             </SidebarGroupLabel>
           )}
           <SidebarGroupContent>

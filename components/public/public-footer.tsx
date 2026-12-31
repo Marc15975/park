@@ -1,3 +1,4 @@
+import { getT } from "@/lib/i18n/server";
 import Link from "next/link";
 import { FerrisWheel } from "lucide-react";
 
@@ -18,7 +19,7 @@ const COLUMNS = [
       { href: "/dashboard/my-purchases", label: "Mis compras" },
     ],
   },
-];
+] as const;
 
 // Iconos propios: la librería de iconos no incluye marcas.
 const SOCIAL = [
@@ -35,6 +36,7 @@ async function currentYear() {
 }
 
 export async function PublicFooter() {
+  const t = await getT();
   const year = await currentYear();
   return (
     <footer className="border-t-4 border-[#6d3a8c] bg-[#1f1938] px-4 text-white">
@@ -45,7 +47,7 @@ export async function PublicFooter() {
             Monte Mayor
           </p>
           <p className="mt-4 max-w-xs text-sm font-light text-white/70">
-            Entradas y servicios del parque de atracciones, en línea y en caja.
+            {t("Entradas y servicios del parque de atracciones, en línea y en caja.")}
           </p>
           <ul className="mt-6 flex gap-3">
             {SOCIAL.map(({ label, href, path }) => (
@@ -64,13 +66,13 @@ export async function PublicFooter() {
           </ul>
         </div>
         {COLUMNS.map(({ title, links }) => (
-          <nav key={title} aria-label={title}>
-            <h2 className="font-heading font-semibold">{title}</h2>
+          <nav key={title} aria-label={t(title)}>
+            <h2 className="font-heading font-semibold">{t(title)}</h2>
             <ul className="mt-4 space-y-3 text-sm font-light text-white/70">
               {links.map(({ href, label }) => (
                 <li key={href}>
                   <Link href={href} className="transition-colors hover:text-[#c79be8]">
-                    {label}
+                    {t(label)}
                   </Link>
                 </li>
               ))}
@@ -79,8 +81,8 @@ export async function PublicFooter() {
         ))}
       </div>
       <div className="mx-auto flex max-w-[1200px] flex-col gap-2 border-t border-white/10 pt-6 pb-20 text-xs font-light text-white/50 sm:flex-row sm:justify-between">
-        <p>© {year} Monte Mayor. Todos los derechos reservados.</p>
-        <p>Proyecto de portafolio. Las ventas son de prueba.</p>
+        <p>© {year} Monte Mayor. {t("Todos los derechos reservados.")}</p>
+        <p>{t("Proyecto de portafolio. Las ventas son de prueba.")}</p>
       </div>
     </footer>
   );

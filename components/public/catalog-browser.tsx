@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/client";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -18,6 +19,7 @@ type Category = {
 };
 
 export function CatalogBrowser({ categories }: { categories: Category[] }) {
+  const t = useT();
   const [query, setQuery] = useState("");
   const [categoryId, setCategoryId] = useState<number | null>(null);
   const [order, setOrder] = useState("name");
@@ -46,26 +48,26 @@ export function CatalogBrowser({ categories }: { categories: Category[] }) {
             <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
-              aria-label="Buscar en el catálogo"
-              placeholder="Buscar atracciones…"
+              aria-label={t("Buscar en el catálogo")}
+              placeholder={t("Buscar atracciones…")}
               className="h-10 pl-9"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
           </div>
           <NativeSelect
-            aria-label="Ordenar"
+            aria-label={t("Ordenar")}
             className="w-full sm:w-56 [&>select]:h-10"
             value={order}
             onChange={(event) => setOrder(event.target.value)}
           >
-            <NativeSelectOption value="name">Nombre (A-Z)</NativeSelectOption>
-            <NativeSelectOption value="cheapest">Precio: menor primero</NativeSelectOption>
-            <NativeSelectOption value="expensive">Precio: mayor primero</NativeSelectOption>
+            <NativeSelectOption value="name">{t("Nombre (A-Z)")}</NativeSelectOption>
+            <NativeSelectOption value="cheapest">{t("Precio: menor primero")}</NativeSelectOption>
+            <NativeSelectOption value="expensive">{t("Precio: mayor primero")}</NativeSelectOption>
           </NativeSelect>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
-          {[{ id: null, name: "Todo" }, ...categories].map((category) => (
+          {[{ id: null, name: t("Todo") }, ...categories].map((category) => (
             <Button
               key={category.id ?? "all"}
               type="button"
@@ -80,14 +82,14 @@ export function CatalogBrowser({ categories }: { categories: Category[] }) {
       </div>
 
       <p aria-live="polite" className="mt-6 text-sm text-muted-foreground">
-        {services.length} {services.length === 1 ? "resultado" : "resultados"}
+        {services.length} {services.length === 1 ? t("resultado") : t("resultados")}
       </p>
 
       {services.length === 0 ? (
         <div className="mt-4 rounded-md border border-dashed p-10 text-center">
-          <p>No encontramos nada con esa búsqueda.</p>
+          <p>{t("No encontramos nada con esa búsqueda.")}</p>
           <Button type="button" variant="outline" className="mt-4" onClick={clear}>
-            Quitar filtros
+            {t("Quitar filtros")}
           </Button>
         </div>
       ) : (
@@ -124,9 +126,9 @@ export function CatalogBrowser({ categories }: { categories: Category[] }) {
       )}
 
       <div className="mt-12 flex flex-col items-center gap-4 rounded-md bg-[#1f1938] p-8 text-center text-white">
-        <p className="font-heading text-2xl font-bold">¿Cuánto costará tu visita?</p>
+        <p className="font-heading text-2xl font-bold">{t("¿Cuánto costará tu visita?")}</p>
         <Link href="/#visit" className={buttonVariants({ size: "lg", className: "px-6" })}>
-          Arma tu visita
+          {t("Arma tu visita")}
         </Link>
       </div>
     </>

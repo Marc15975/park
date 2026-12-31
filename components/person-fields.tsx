@@ -1,3 +1,4 @@
+import { useT } from "@/lib/i18n/client";
 import { FormField } from "@/components/form-field";
 import type { FormState } from "@/lib/validation/form-state";
 
@@ -10,6 +11,7 @@ export type Person = {
 };
 
 export function PersonFields({ person, state }: { person?: Person; state: FormState }) {
+  const t = useT();
   const field = (name: keyof Person) => ({
     name,
     defaultValue: state.values?.[name] ?? person?.[name] ?? "",
@@ -17,11 +19,11 @@ export function PersonFields({ person, state }: { person?: Person; state: FormSt
   });
   return (
     <>
-      <FormField label="Nombre" required maxLength={30} {...field("firstName")} />
-      <FormField label="Apellido" required maxLength={30} {...field("lastName")} />
-      <FormField label="Carnet de identidad (opcional)" maxLength={15} {...field("nationalId")} />
-      <FormField label="Celular (opcional)" type="tel" maxLength={16} {...field("phone")} />
-      <FormField label="Fecha de nacimiento (opcional)" type="date" {...field("birthDate")} />
+      <FormField label={t("Nombre")} required maxLength={30} {...field("firstName")} />
+      <FormField label={t("Apellido")} required maxLength={30} {...field("lastName")} />
+      <FormField label={t("Carnet de identidad (opcional)")} maxLength={15} {...field("nationalId")} />
+      <FormField label={t("Celular (opcional)")} type="tel" maxLength={16} {...field("phone")} />
+      <FormField label={t("Fecha de nacimiento (opcional)")} type="date" {...field("birthDate")} />
     </>
   );
 }

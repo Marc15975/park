@@ -1,7 +1,8 @@
 "use client";
 
+import type { TextKey } from "@/lib/i18n/translate";
+import { useCleanPathname, useT } from "@/lib/i18n/client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -23,26 +24,27 @@ const EXTRA = [
 ];
 
 export function PageBreadcrumb() {
-  const pathname = usePathname();
+  const t = useT();
+  const pathname = useCleanPathname();
   const current = [...SECTIONS, ...EXTRA].find(
     ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
   );
 
   return (
-    <Breadcrumb>
+    <Breadcrumb aria-label={t("Ruta de navegación")}>
       <BreadcrumbList>
         <BreadcrumbItem>
           {current ? (
-            <BreadcrumbLink render={<Link href="/dashboard" />}>Inicio</BreadcrumbLink>
+            <BreadcrumbLink render={<Link href="/dashboard" />}>{t("Inicio")}</BreadcrumbLink>
           ) : (
-            <BreadcrumbPage>Inicio</BreadcrumbPage>
+            <BreadcrumbPage>{t("Inicio")}</BreadcrumbPage>
           )}
         </BreadcrumbItem>
         {current && (
           <>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>{current.label}</BreadcrumbPage>
+              <BreadcrumbPage>{t(current.label as TextKey)}</BreadcrumbPage>
             </BreadcrumbItem>
           </>
         )}
