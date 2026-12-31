@@ -48,6 +48,12 @@ Responde en español. Los textos de la interfaz también van en español.
 | `scripts/` | Comandos de mantenimiento |
 | `tests/` | Pruebas automáticas |
 
+## Interfaz
+
+- Los componentes de interfaz son de shadcn/ui, sobre Tailwind 4. Antes de crear uno propio, comprueba si shadcn ya lo tiene.
+- Se añaden con `pnpm dlx shadcn@latest add <componente>` y viven en `components/ui/`.
+- Los componentes propios se arman a partir de ellos y van en `components/`.
+
 ## Base de datos
 
 - Los cambios de esquema van siempre en una migración nueva. No edites una migración ya aplicada.
