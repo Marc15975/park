@@ -111,6 +111,11 @@ Responde en español. Los textos de la interfaz también van en español.
 - Un turno asigna a una persona del personal activo (cajero o admin) a un servicio activo, de una fecha a otra, ambas incluidas y sin horas.
 - Una persona no puede tener dos turnos que se crucen. Solo el Admin los gestiona.
 
+## Reportes
+
+- Solo el Admin. El periodo se toma en hora de La Paz, con los dos días incluidos, y no pasa de un año.
+- La exportación es CSV (`;`, BOM, coma decimal) desde un Route Handler. Neutraliza las celdas que empiecen como una fórmula.
+
 ## Orden de trabajo
 
 1. Base de datos

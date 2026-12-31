@@ -1,4 +1,5 @@
 import {
+  ChartColumn,
   FerrisWheel,
   HardHat,
   House,
@@ -49,6 +50,12 @@ const GROUPS: { section: Section; items: NavItem[] }[] = [
   {
     section: "/dashboard/admin",
     items: [
+      {
+        href: "/dashboard/admin/reports",
+        label: "Reportes",
+        description: "Ventas por fechas, servicio y cajero",
+        icon: ChartColumn,
+      },
       {
         href: "/dashboard/admin/services",
         label: "Servicios",
